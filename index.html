@@ -3,120 +3,251 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Theeraj</title>
-<meta name="description" content="Theeraj: software developer building toward data science and applied AI.">
+<title>Theeraj Subhakaar A S – Applied AI, NLP &amp; Data Science</title>
+<meta name="description" content="Theeraj Subhakaar A S: software engineer building production NLP, RAG and machine learning systems with Python and FastAPI.">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-:root{--blue:#2336ff;--lilac:#e7e4ff;--yellow:#ffd23f;--mint:#c4f0e0;--ink:#101230;--paper:#fffdf7;
---sans:"Helvetica Neue",Arial,sans-serif;--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif}
+:root{--bg:#fafaf8;--fg:#15181d;--mut:#5b6472;--line:#e2e4e8;--acc:#047857;--chip:#eef0f2;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1116;--fg:#e8eaed;--mut:#9aa4b2;--line:#252b34;--acc:#34d399;--chip:#171c24}}
+:root[data-theme=dark]{--bg:#0e1116;--fg:#e8eaed;--mut:#9aa4b2;--line:#252b34;--acc:#34d399;--chip:#171c24}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font:1.1875rem/1.65 var(--serif)}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-.panel{padding:clamp(3rem,9vw,7rem) clamp(1.25rem,6vw,5rem)}
-.inner{max-width:960px;margin:0 auto}
-nav{position:fixed;top:1rem;right:1rem;z-index:5;display:flex;gap:.25rem;background:var(--paper);border:2px solid var(--ink);border-radius:99px;padding:.3rem;font:700 .95rem var(--sans)}
-nav a{text-decoration:none;padding:.35rem .9rem;border-radius:99px}
-nav a:hover{background:var(--ink);color:var(--paper)}
-.hero{background:var(--blue);color:var(--paper);min-height:100vh;display:flex;align-items:flex-end}
-h1{font:800 clamp(4rem,19vw,17rem)/.85 var(--sans);letter-spacing:-.06em;margin:0 0 2rem -.04em}
-h1 span{display:inline-block;opacity:0;transform:translateY(100%);animation:rise .9s cubic-bezier(.2,.9,.25,1) forwards;animation-delay:calc(var(--i)*80ms)}
-.intro{font-size:clamp(1.2rem,2.6vw,1.75rem);line-height:1.4;max-width:34ch;margin:0}
-h2{font:800 clamp(2.5rem,7vw,5rem)/1 var(--sans);letter-spacing:-.04em;margin:0 0 2rem}
-p{max-width:62ch;margin:0 0 1.25rem}
-#about{background:var(--lilac)}
-#tools{position:relative;background:var(--yellow);padding-left:0;padding-right:0;overflow:hidden}
-#tools h2{padding:0 clamp(1.25rem,6vw,5rem)}
-.ticker{display:flex;width:max-content;animation:slide 18s linear infinite;font:800 clamp(3rem,11vw,8rem)/1.1 var(--sans);letter-spacing:-.04em}
-.ticker span{padding-right:.6em}
-.ticker span::after{content:"/";margin-left:.6em;opacity:.35}
-#tools:hover .ticker{animation-play-state:paused}
-#offline{background:var(--mint)}
-figure.bike{margin:2.5rem 0 0}
-figure.bike svg{width:100%;height:auto;display:block;overflow:visible}
-.bike .shadow{fill:var(--ink);opacity:.12}
-.bike .tyre{fill:none;stroke:var(--ink);stroke-width:16}
-.bike .rim{fill:none;stroke:var(--ink);stroke-width:3}
-.bike .spokes path{stroke:var(--ink);stroke-width:2;fill:none}
-.bike .hub{fill:var(--ink)}
-.bike .frame,.bike .fork,.bike .bars,.bike .shock{fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round}
-.bike .shock{stroke-width:7}
-.bike .fork{stroke-width:11}
-.bike .lamp{fill:var(--yellow);stroke:var(--ink);stroke-width:6}
-.bike .lens{fill:var(--paper);stroke:var(--ink);stroke-width:3}
-.bike .tank{fill:var(--blue);stroke:var(--ink);stroke-width:6;stroke-linejoin:round}
-.bike .seat{fill:var(--ink)}
-.bike .engine{fill:var(--paper);stroke:var(--ink);stroke-width:6;stroke-linejoin:round}
-.bike .fins{stroke:var(--ink);stroke-width:4;fill:none}
-.bike .exhaust{fill:none;stroke:var(--ink);stroke-width:16;stroke-linecap:round}
-.bike .wheel{transform-box:fill-box;transform-origin:center}
-.bike:hover .wheel{animation:spin 1.6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-footer{background:var(--ink);color:var(--paper);padding:2rem clamp(1.25rem,6vw,5rem);font:.95rem var(--sans);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
-.reveal.in{opacity:1;transform:none}
-@keyframes rise{to{opacity:1;transform:none}}
-@keyframes slide{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}h1 span,.reveal{opacity:1;transform:none}}
-@media (max-width:560px){</style>
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;z-index:20;background:var(--bg);padding:.5rem .75rem}
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:56px}
+.logo{font:600 .9rem var(--mono);text-decoration:none;white-space:nowrap}
+.top nav{display:flex;align-items:center;gap:1.1rem;font-size:.88rem;overflow-x:auto;white-space:nowrap}
+.top nav a{color:var(--mut);text-decoration:none}.top nav a:hover{color:var(--fg)}
+.theme{background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;width:32px;height:32px;cursor:pointer;font-size:1rem;flex:none}
+.hero{padding:5rem 0 3.5rem}
+.eyebrow,.label,h4,.meta,.tech,dt{font-family:var(--mono)}
+.eyebrow{font-size:.8rem;color:var(--mut);margin:0 0 1rem}
+h1{font-size:clamp(2.2rem,6.5vw,3.4rem);line-height:1.05;letter-spacing:-.035em;margin:0 0 .6rem}
+.role{font-size:1.2rem;color:var(--acc);margin:0 0 1.4rem;font-weight:500}
+.lead{max-width:60ch;color:var(--mut);font-size:1.075rem;margin:0 0 1.8rem}
+.links{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--line);background:none;color:var(--fg);font:500 .9rem var(--sans);padding:.55rem 1rem;border-radius:6px;text-decoration:none;cursor:pointer;transition:border-color .15s}
+.btn:hover{border-color:var(--acc)}.btn.p{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+.label{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc)}
+h2{font-size:1.65rem;letter-spacing:-.02em;margin:.3rem 0 .6rem;line-height:1.2}
+.intro{color:var(--mut);max-width:62ch;margin:0 0 1.8rem}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:1.2rem 0;display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem}
+summary::-webkit-details-marker{display:none}
+summary h3{margin:0;font-size:1.1rem;line-height:1.35}
+summary h3::after{content:"+";margin-left:.6rem;color:var(--acc);font:500 1rem var(--mono)}
+details[open] summary h3::after{content:"\2212"}
+summary:hover h3{color:var(--acc)}
+.meta{font-size:.75rem;color:var(--mut);white-space:nowrap;padding-top:.2rem}
+summary p{grid-column:1/-1;margin:.2rem 0 0;color:var(--mut);font-size:.95rem}
+.tech{grid-column:1/-1;font-size:.75rem;color:var(--mut);margin-top:.4rem}
+.st{color:var(--acc)}
+.pbody{padding:0 0 1.6rem}
+h4{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:1.1rem 0 .5rem;font-weight:500}
+.pbody ul{margin:0;padding-left:1.1rem}.pbody li{margin:.35rem 0;color:var(--mut);font-size:.95rem}
+.pipe{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;padding:0!important;margin:0}
+.pipe li{font:.74rem var(--mono);background:var(--chip);border-radius:4px;padding:.25rem .55rem;margin:0;color:var(--fg)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.card{border:1px solid var(--line);border-radius:8px;padding:1.3rem}
+.card h3{margin:0;font-size:1.05rem}.card .meta{display:block;margin:.15rem 0 .8rem;color:var(--acc)}
+.card p{margin:0;color:var(--mut);font-size:.95rem}
+.take{margin:1.2rem 0 0;font-size:.95rem;color:var(--mut)}.take b{color:var(--fg)}
+dl{margin:0}.row{display:grid;grid-template-columns:170px 1fr;gap:1rem;padding:.9rem 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+dt{font-size:.78rem;color:var(--mut);padding-top:.15rem}dd{margin:0}
+.job{border:1px solid var(--line);border-radius:8px;padding:1.4rem}
+.job h3{margin:0;font-size:1.1rem}.job .meta{display:block;margin:.15rem 0 .8rem}
+.job ul{margin:0;padding-left:1.1rem;color:var(--mut);font-size:.95rem}.job li{margin:.35rem 0}
+.pub{margin-top:1rem}.pub h3{font-size:1rem;margin:.15rem 0 0}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--mut);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.mail{font:500 1.15rem var(--mono);word-break:break-all}
+@media(max-width:640px){.cols{grid-template-columns:1fr}.row{grid-template-columns:1fr;gap:.2rem}.logo{display:none}.hero{padding-top:3rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.top,.links,.theme{display:none}section{padding:1.5rem 0;break-inside:avoid}}
+</style>
 </head>
 <body>
-<nav aria-label="Sections"><a href="#about">About</a><a href="#tools">Tools</a><a href="#offline">Offline</a></nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#top">theeraj.dev</a>
+  <nav aria-label="Primary"><a href="#work">Work</a><a href="#notes">Notes</a><a href="#stack">Stack</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <button class="theme" id="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
 
-<header class="panel hero" id="top">
-  <div class="inner" style="width:100%">
-    <h1 aria-label="Theeraj"></h1>
-    <p class="intro">Software developer building toward data science and applied AI. Based in Chennai, originally from Kanyakumari.</p>
+<main id="main"><div class="wrap">
+<div class="hero" id="top">
+  <p class="eyebrow">Chennai, India · Yuverse Private Limited</p>
+  <h1>Theeraj Subhakaar A S</h1>
+  <p class="role">Software engineer, applied AI and NLP</p>
+  <p class="lead">I build production Python and FastAPI services, NLP pipelines and RAG assistants. I favour simple, dependable systems: clean data, strong baselines, calibrated probabilities and honest evaluation, with self-hosted open-source models where they make sense.</p>
+  <div class="links">
+    <a class="btn p" href="#work">View work</a>
+    <a class="btn" href="https://github.com/thrx-annadurai">GitHub</a>
+    <button class="btn" type="button" id="copy" data-email="thrxsubhakaar@gmail.com">Copy email</button>
   </div>
-</header>
+</div>
 
-<section class="panel reveal" id="about">
-  <div class="inner">
-    <h2>About</h2>
-    <p>I like understanding how things work from first principles and turning them into reliable software. Most of my current work sits at the intersection of backend development and machine learning—building text classification pipelines for messy, real-world data and experimenting with real-time voice-assist tools.</p>
-    <p>I favor simple, dependable systems over unnecessary complexity: clean data, strong baselines, honest evaluation, and self-hosted open-source models whenever they make sense.</p>
-  </div>
+<section id="work">
+  <span class="label">01 / Work</span>
+  <h2>Selected projects and designs</h2>
+  <p class="intro">System designs and pipelines I have planned or built. Each is marked with its real status, and you can expand it for the architecture and evaluation plan.</p>
+
+  <details>
+    <summary><h3>Real-time AI agent assistant for bank customer care</h3><span class="meta"><span class="st">Project plan</span> · Nov 2026</span>
+      <p>A live call copilot: transcription, next-best-action prompts, Gemini RAG over the call transcript and banking FAQs, plus compliance scoring and tone alerts.</p>
+      <span class="tech">Gemini · RAG · Python · live transcription · compliance scoring</span></summary>
+    <div class="pbody">
+      <h4>Core capabilities</h4>
+      <ul>
+        <li>Real-time transcription for inbound and outbound calls, with toggleable subtitles.</li>
+        <li>Context-aware next-best-action suggestions that follow the live script, such as payment collection.</li>
+        <li>Unified query assist: RAG over stored transcripts and the knowledge base as a single source of truth.</li>
+        <li>A 13–15 point call checklist scored after the call (completed versus missed).</li>
+        <li>Live alerts for rude language or policy violations.</li>
+      </ul>
+      <h4>Roadmap</h4>
+      <ul>
+        <li>Phase 1, trust: confidence-threshold layer, automated CRM summaries, one-click suggestion feedback.</li>
+        <li>Phase 2, workspace UI: call-health indicators, expandable knowledge cards, collapsible sidebar.</li>
+        <li>Phase 3, training: AI role-play sandbox and compliance micro-quizzes.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3>94-label multi-label text classification workflow</h3><span class="meta"><span class="st">Workflow</span> · Nov 2026</span>
+      <p>A seven-stage NLP pipeline covering data hygiene, representation choices, multi-output modelling, evaluation under label sparsity and error analysis. Documented with notes in Tamil and English.</p>
+      <span class="tech">Python · PyTorch · scikit-learn · TF-IDF · embeddings</span></summary>
+    <div class="pbody">
+      <h4>Pipeline</h4>
+      <ol class="pipe"><li>Raw text</li><li>Cleaning</li><li>Tokenisation</li><li>TF-IDF / embeddings</li><li>Multi-output / PyTorch NN</li><li>Hamming loss, micro-F1</li><li>Imbalance and error analysis</li></ol>
+      <h4>Evaluation</h4>
+      <ul>
+        <li>Multi-label metrics: Hamming loss and micro-F1.</li>
+        <li>Imbalance diagnosed through per-label counts, precision/recall splits, confusion matrices and confidence distributions.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3>Fast/slow IT ticket triage and routing</h3><span class="meta"><span class="st">Blueprint</span> · Dec 2026</span>
+      <p>A dual-path router: a light encoder handles routine tickets, and a slower reasoning path takes over only when confidence drops below a calibrated threshold.</p>
+      <span class="tech">PyTorch · Transformers · sentence-transformers · FastAPI · Next.js</span></summary>
+    <div class="pbody">
+      <h4>Architecture</h4>
+      <ul>
+        <li>Fast path: distilled encoder or TF-IDF with a linear classifier for high-confidence tickets.</li>
+        <li>Confidence gate: calibrated softmax probability or entropy threshold.</li>
+        <li>Slow path: stronger model for root-cause extraction and priority scoring.</li>
+        <li>Serving: async FastAPI <code>/predict</code> that emits latency and routing metadata to a dashboard.</li>
+      </ul>
+      <h4>Benchmark plan</h4>
+      <ul><li>Compare fast-only, slow-only and hybrid on macro F1, P95 latency and compute cost per 10,000 tickets, across thresholds.</li></ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3>Customer churn and retention risk engine</h3><span class="meta"><span class="st">Blueprint</span> · Dec 2026</span>
+      <p>Churn prediction with behavioural feature engineering, calibrated probabilities and per-customer SHAP explanations.</p>
+      <span class="tech">pandas · scikit-learn · LightGBM · XGBoost · CatBoost · SHAP</span></summary>
+    <div class="pbody">
+      <h4>Modelling plan</h4>
+      <ul>
+        <li>Temporal signals: 7-day versus 30-day usage deltas, RFM ratios, support-ticket velocity, renewal proximity.</li>
+        <li>Leakage-safe scikit-learn pipelines, stratified K-fold, imbalance handling, isotonic or Platt calibration.</li>
+        <li>Interactive view where usage sliders update churn probability and the top three SHAP drivers.</li>
+      </ul>
+      <h4>Metrics</h4>
+      <ul><li>PR-AUC, ROC-AUC, Brier score, lift at the top 10% and 20% risk segments, and an ablation from raw to engineered features.</li></ul>
+    </div>
+  </details>
+
+  <details>
+    <summary><h3>Real-time anomaly detection and MLOps monitor</h3><span class="meta"><span class="st">Blueprint</span> · Dec 2026</span>
+      <p>Anomaly detection for telemetry or fraud streams, paired with drift monitoring, FastAPI serving and Docker.</p>
+      <span class="tech">PyTorch · scikit-learn · Evidently AI · FastAPI · Docker</span></summary>
+    <div class="pbody">
+      <h4>Architecture</h4>
+      <ul>
+        <li>Rolling statistical baselines (Z-score, IQR) with Isolation Forest, LOF or a PyTorch autoencoder.</li>
+        <li>Evidently AI drift checks (PSI, KS test), model versioning and threshold-recalibration alerts.</li>
+        <li>Containerised FastAPI service with a simulated streaming producer and live score view.</li>
+      </ul>
+      <h4>Metrics</h4>
+      <ul><li>Precision@K, F1 under a fixed false-positive budget, and end-to-end detection latency.</li></ul>
+    </div>
+  </details>
 </section>
 
-<section class="panel" id="tools">
-  <h2>Tools</h2>
-  <div class="ticker" aria-hidden="true"><span>Python</span><span>SQL</span><span>pandas</span><span>NumPy</span><span>Python</span><span>SQL</span><span>pandas</span><span>NumPy</span></div>
-  <p class="inner" style="position:absolute;left:-9999px">Python, SQL, pandas, NumPy</p>
-</section>
-
-<section class="panel reveal" id="offline">
-  <div class="inner">
-    <h2>Offline</h2>
-    <p>Away from the screen, you’ll usually find me out on my CB350RS, learning songs on the keyboard, or watching anime.</p>
-    <figure class="bike">
-      <svg viewBox="0 0 600 300" role="img" aria-label="Illustration of a Honda CB350RS motorcycle">
-        <ellipse cx="300" cy="288" rx="250" ry="8" class="shadow"/>
-        <g class="wheel"><circle cx="135" cy="215" r="68" class="tyre"/><circle cx="135" cy="215" r="50" class="rim"/><g class="spokes"><path d="M135 165V265M85 215H185M100 180L170 250M170 180L100 250"/></g><circle cx="135" cy="215" r="9" class="hub"/></g>
-        <g class="wheel"><circle cx="465" cy="215" r="68" class="tyre"/><circle cx="465" cy="215" r="50" class="rim"/><g class="spokes"><path d="M465 165V265M415 215H515M430 180L500 250M500 180L430 250"/></g><circle cx="465" cy="215" r="9" class="hub"/></g>
-        <path d="M135 215L270 200M270 200L345 135" class="frame"/>
-        <path d="M465 215L418 100" class="fork"/>
-        <path d="M420 108L400 92M400 92L385 94" class="bars"/>
-        <circle cx="437" cy="118" r="24" class="lamp"/><circle cx="437" cy="118" r="12" class="lens"/>
-        <path d="M168 140L158 205" class="shock"/>
-        <path d="M240 150C250 98 345 88 392 124L378 160L250 164Z" class="tank"/>
-        <path d="M122 138C122 128 138 126 150 128L248 138L252 156L132 152C124 150 122 146 122 138Z" class="seat"/>
-        <path d="M248 168H368L376 230H262Z" class="engine"/><path d="M270 176H360M268 190H364M266 204H368M264 218H372" class="fins"/>
-        <path d="M335 232C300 244 230 244 150 226" class="exhaust"/>
-        <path d="M120 130L90 150" class="frame"/>
-      </svg>
-    </figure>
+<section id="notes">
+  <span class="label">02 / Notes</span>
+  <h2>Agentic AI vs. agent harness</h2>
+  <p class="intro">A study note separating autonomous reasoning from the engineering that runs it reliably. I write ML notes in English and Tamil (தமிழ்).</p>
+  <div class="cols">
+    <div class="card"><h3>Agentic AI</h3><span class="meta">The brain</span><p>The decision-making capability: it plans, reasons, sets goals, calls tools and adapts to feedback across multi-step tasks with little human intervention.</p></div>
+    <div class="card"><h3>Agent harness</h3><span class="meta">The chassis</span><p>The runtime around the agent: execution loops, memory and state, sandboxing, permissions, observability, retries and guardrails. LangGraph and AutoGen sit here.</p></div>
   </div>
+  <p class="take"><b>Takeaway:</b> the agent supplies reasoning, and the harness supplies the safety and reliability envelope that makes it fit for production.</p>
 </section>
 
-<footer><span>© <span id="y"></span> Theeraj</span><a href="https://github.com/thrx-annadurai">GitHub</a></footer>
+<section id="stack">
+  <span class="label">03 / Stack</span>
+  <h2>Tools I work with</h2>
+  <dl>
+    <div class="row"><dt>Languages and ML</dt><dd>Python, PyTorch, scikit-learn, pandas, NumPy, SQL</dd></div>
+    <div class="row"><dt>NLP and tabular</dt><dd>Hugging Face, sentence-transformers, LightGBM, XGBoost, CatBoost</dd></div>
+    <div class="row"><dt>GenAI and MLOps</dt><dd>Gemini (RAG), agentic workflows, SHAP, Evidently AI, Docker</dd></div>
+    <div class="row"><dt>APIs and deployment</dt><dd>FastAPI, Next.js / React, Vercel, Hugging Face Spaces, Render</dd></div>
+  </dl>
+</section>
+
+<section id="experience">
+  <span class="label">04 / Experience</span>
+  <h2>Experience and research</h2>
+  <!-- TODO: add job title and start date to the card below, plus education (degree, college, year) as a new section. -->
+  <div class="job">
+    <h3>Yuverse Private Limited</h3><span class="meta">Chennai, Tamil Nadu</span>
+    <ul>
+      <li>Develop and maintain production workflows in Python and FastAPI, covering NLP and data pipelines.</li>
+      <li>Design applied AI prototypes, including real-time RAG assistance, live compliance tracking and multi-label text classification.</li>
+    </ul>
+  </div>
+  <div class="card pub"><span class="meta" style="margin:0">College research paper</span><h3>Student Performance Analysis</h3></div>
+</section>
+
+<section id="contact">
+  <span class="label">05 / Contact</span>
+  <h2>Let’s talk</h2>
+  <p class="intro">Open to conversations about NLP pipelines, applied AI systems and engineering roles. Email is the quickest way to reach me. Outside work, you will find me on my CB350RS, at the keyboard or watching anime.</p>
+  <p><a class="mail" href="mailto:thrxsubhakaar@gmail.com">thrxsubhakaar@gmail.com</a></p>
+  <div class="links"><a class="btn p" href="mailto:thrxsubhakaar@gmail.com">Send an email</a><a class="btn" href="https://github.com/thrx-annadurai">GitHub</a></div>
+</section>
+</div></main>
+
+<footer><div class="wrap"><span>© <span id="y"></span> Theeraj Subhakaar A S</span><span>Chennai, India · English, தமிழ்</span></div></footer>
 
 <script>
-const h=document.querySelector('h1');
-[...'Theeraj'].forEach((c,i)=>{const s=document.createElement('span');s.textContent=c;s.style.setProperty('--i',i);s.setAttribute('aria-hidden','true');h.appendChild(s)});
-h.style.overflow='hidden';
+(function(){
+var r=document.documentElement;
 document.getElementById('y').textContent=new Date().getFullYear();
-const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.getElementById('theme').addEventListener('click',function(){
+  var dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+  r.dataset.theme=dark?'light':'dark';
+  try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}
+});
+var c=document.getElementById('copy');
+c.addEventListener('click',function(){
+  var e=c.dataset.email,done=function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy email'},1800)};
+  if(navigator.clipboard){navigator.clipboard.writeText(e).then(done,function(){c.textContent=e})}else{c.textContent=e}
+});
+addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
+})();
 </script>
 </body>
 </html>
