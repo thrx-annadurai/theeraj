@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>theeraj@archlinux — AI &amp; Data Science Portfolio</title>
+  <title>theeraj — AI &amp; Data Science Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0F17'/%3E%3Cpath d='M13 8h6v5h7v5h-7v10h-6V18H9v-5h4zM36 8h6v9h8c3 0 5 2 5 5v6h-6v-6h-7v6h-6zM12 36h15v6h-9v14h-6z' fill='%2338BDF8'/%3E%3Cpath d='M36 36h7l5 7 5-7h7l-8 10 8 10h-7l-5-7-5 7h-7l8-10z' fill='%232DD4BF'/%3E%3C/svg%3E" />
 
   <!-- Fonts: Bricolage Grotesque (display) + Instrument Serif (accent) + Geist (body) + JetBrains Mono (terminal) + Noto Sans Tamil -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -117,6 +118,15 @@
     .ab-in .ab-rise, .ab-in.ab-rise { opacity: 1; transform: none; }
     .ab-node, .ab-sun { animation: abPulse 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
     .ab-node { fill: #1793D1; } .ab-sun { fill: #F9E2AF; }
+    .nn-edge { transition: stroke-opacity .45s ease, stroke-width .45s ease; }
+    .nn-node { transition: fill .45s ease, stroke .45s ease, filter .45s ease; }
+    .nn-val { transition: opacity .4s ease; }
+    .pipe-flow { stroke-dasharray: 5 5; animation: pipeFlow 1.1s linear infinite; }
+    @keyframes pipeFlow { to { stroke-dashoffset: -20; } }
+    .pipe-spin { transform-box: fill-box; transform-origin: center; animation: pipeSpin 6s linear infinite; }
+    @keyframes pipeSpin { to { transform: rotate(360deg); } }
+    .pipe-bar { transform-box: fill-box; transform-origin: bottom; animation: pipeBar 1.8s ease-in-out infinite alternate; }
+    @keyframes pipeBar { 0% { transform: scaleY(.4); opacity: .6; } 100% { transform: scaleY(1); opacity: 1; } }
     @keyframes abPulse { 0%,100% { transform: scale(1); opacity: .95; } 50% { transform: scale(1.35); opacity: .55; } }
     .ab-wave { animation: abWave 3s linear infinite; } @keyframes abWave { to { transform: translateX(-40px); } }
     .ab-bg g { will-change: transform; }
@@ -129,7 +139,21 @@
     .ab-eq-on .ab-eq i { animation: abEq .9s ease-in-out infinite alternate; }
     .ab-eq-on .ab-eq i:nth-child(2) { animation-delay: .2s; } .ab-eq-on .ab-eq i:nth-child(3) { animation-delay: .4s; } .ab-eq-on .ab-eq i:nth-child(4) { animation-delay: .1s; }
     @keyframes abEq { to { transform: scaleY(1); } }
-    @media (prefers-reduced-motion: reduce) { .ab-draw { stroke-dashoffset: 0; transition: none; } .ab-rise { opacity: 1; transform: none; transition: none; } .ab-node, .ab-sun, .ab-wave, .ab-eq-on .ab-eq i { animation: none; } }
+    .map-ocean { fill: #cbe4ff; transition: fill .25s ease; }
+    .map-land { fill: #f4f2ec; stroke: #93c5fd; stroke-width: 1.2; transition: fill .25s ease, stroke .25s ease; }
+    .map-park { fill: #d7efd8; opacity: .8; }
+    .map-road { stroke: #ffffff; stroke-width: 2.2; opacity: .9; }
+    .map-hwy { stroke: #facc15; stroke-width: 1.1; opacity: .7; }
+    .map-city { fill: #64748b; }
+    .map-city-lbl { fill: #475569; }
+    html.dark .map-ocean { fill: #0d1f36; }
+    html.dark .map-land { fill: #172133; stroke: #27446b; }
+    html.dark .map-park { fill: #132c27; opacity: .85; }
+    html.dark .map-road { stroke: #26364f; opacity: .95; }
+    html.dark .map-hwy { stroke: #927528; opacity: .7; }
+    html.dark .map-city { fill: #94a3b8; }
+    html.dark .map-city-lbl { fill: #94a3b8; }
+    @media (prefers-reduced-motion: reduce) { .ab-draw { stroke-dashoffset: 0; transition: none; } .ab-rise { opacity: 1; transform: none; transition: none; } .ab-node, .ab-sun, .ab-wave, .ab-eq-on .ab-eq i, .pipe-flow, .pipe-spin, .pipe-bar { animation: none; } }
 
     /* Riced Arch Hyprland Wallpaper (Dark & Light) */
     .arch-wallpaper {
@@ -192,6 +216,14 @@
 </head>
 <body class="arch-wallpaper font-sans text-slate-900 dark:text-slate-100 flex flex-col h-screen w-screen overflow-hidden select-none">
 
+  <!-- Shared Personal Brand Emblem (thrx Stencil Block) -->
+  <svg width="0" height="0" class="absolute w-0 h-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <symbol id="ts-emblem" viewBox="0 0 64 64">
+      <path d="M13 8h6v5h7v5h-7v10h-6V18H9v-5h4zM36 8h6v9h8c3 0 5 2 5 5v6h-6v-6h-7v6h-6zM12 36h15v6h-9v14h-6z" fill="currentColor" />
+      <path d="M36 36h7l5 7 5-7h7l-8 10 8 10h-7l-5-7-5 7h-7l8-10z" fill="#2DD4BF" />
+    </symbol>
+  </svg>
+
   <!-- ==================== WAYBAR (TOP BAR) ==================== -->
   <header class="relative z-40 h-11 shrink-0 px-2.5 sm:px-4 flex items-center justify-between gap-2 bg-white/75 dark:bg-arch-bg/75 backdrop-blur-xl border-b border-slate-200/80 dark:border-arch-border/80">
     <!-- Left: Arch Launcher + Workspaces -->
@@ -202,11 +234,11 @@
         title="Open Rofi Launcher (Ctrl + K)"
         class="inline-flex items-center gap-2 rounded-xl bg-arch-blue/15 hover:bg-arch-blue/25 border border-arch-blue/35 px-2.5 py-1 text-arch-blue dark:text-arch-cyan font-mono text-xs font-semibold transition-colors"
       >
-        <!-- Crisp Arch Linux Emblem -->
-        <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2c-.9 2.2-1.9 4.3-3.1 6.4 1 .7 2.2 1.3 3.4 1.8-.9-.6-1.7-1.2-2.4-1.9.7-1.1 1.4-2.3 2.1-3.6.7 1.3 1.4 2.5 2.1 3.6-.7.7-1.5 1.3-2.4 1.9 1.2-.5 2.4-1.1 3.4-1.8C13.9 6.3 12.9 4.2 12 2zm-3.8 7.7C6.4 13.1 4.4 16.5 2.5 20.5c2.2-1.1 4.4-1.8 6.6-2-.1-.5-.2-1-.2-1.6 0-1.9 1.4-3.4 3.1-3.4s3.1 1.5 3.1 3.4c0 .6-.1 1.1-.2 1.6 2.2.2 4.4.9 6.6 2-1.9-4-3.9-7.4-5.7-10.8-1.2.7-2.5 1.2-3.8 1.6-1.3-.4-2.6-.9-3.8-1.6z"/>
+        <!-- Personal thrx Stencil Emblem -->
+        <svg class="h-3.5 w-3.5 shrink-0" aria-hidden="true">
+          <use href="#ts-emblem" />
         </svg>
-        <span class="hidden sm:inline">arch</span>
+        <span id="rofiHostLabel" class="hidden sm:inline">thrx</span>
         <kbd class="hidden md:inline rounded bg-slate-900/10 dark:bg-white/10 px-1.5 py-0.5 text-[10px] font-medium text-slate-600 dark:text-slate-300">Ctrl+K</kbd>
       </button>
 
@@ -217,7 +249,7 @@
     <!-- Center: Live Clock + Host -->
     <div class="hidden sm:flex items-center gap-2 rounded-xl bg-slate-200/70 dark:bg-white/5 border border-slate-300/60 dark:border-white/10 px-3 py-1 font-mono text-[11px] text-slate-700 dark:text-slate-300">
       <span class="h-2 w-2 rounded-full bg-arch-green shadow-[0_0_8px_#A6E3A1]"></span>
-      <span class="font-semibold text-slate-900 dark:text-white">theeraj@arch</span>
+      <span id="waybarHost" class="font-semibold text-slate-900 dark:text-white">theeraj</span>
       <span class="text-slate-400">|</span>
       <span id="waybarClock">--:--</span>
     </div>
@@ -260,7 +292,7 @@
       <button
         id="themeToggleBtn"
         type="button"
-        title="Toggle Arch Dark / Light theme"
+        title="Toggle Dark / Light theme"
         aria-label="Toggle theme"
         class="inline-flex items-center justify-center h-7 w-7 rounded-xl bg-slate-200/70 hover:bg-slate-300/70 dark:bg-white/5 dark:hover:bg-white/10 border border-slate-300/60 dark:border-white/10 text-slate-700 dark:text-slate-200 transition-colors"
       >
@@ -279,13 +311,13 @@
     <!-- Minimal Centered Watermark (visible when workspace is clear) -->
     <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-0">
       <div class="flex flex-col items-center opacity-95 dark:opacity-85">
-        <svg class="h-20 w-20 sm:h-24 sm:w-24 text-arch-blue/40 dark:text-arch-blue/35 drop-shadow-[0_0_32px_rgba(23,147,209,0.25)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2c-.9 2.2-1.9 4.3-3.1 6.4 1 .7 2.2 1.3 3.4 1.8-.9-.6-1.7-1.2-2.4-1.9.7-1.1 1.4-2.3 2.1-3.6.7 1.3 1.4 2.5 2.1 3.6-.7.7-1.5 1.3-2.4 1.9 1.2-.5 2.4-1.1 3.4-1.8C13.9 6.3 12.9 4.2 12 2zm-3.8 7.7C6.4 13.1 4.4 16.5 2.5 20.5c2.2-1.1 4.4-1.8 6.6-2-.1-.5-.2-1-.2-1.6 0-1.9 1.4-3.4 3.1-3.4s3.1 1.5 3.1 3.4c0 .6-.1 1.1-.2 1.6 2.2.2 4.4.9 6.6 2-1.9-4-3.9-7.4-5.7-10.8-1.2.7-2.5 1.2-3.8 1.6-1.3-.4-2.6-.9-3.8-1.6z"/>
+        <svg class="h-20 w-20 sm:h-24 sm:w-24 text-arch-blue dark:text-arch-cyan opacity-45 dark:opacity-40 drop-shadow-[0_0_32px_rgba(23,147,209,0.28)]" aria-hidden="true">
+          <use href="#ts-emblem" />
         </svg>
         <p class="wm-in mt-5 font-display text-4xl sm:text-6xl font-extrabold text-slate-800 dark:text-slate-100"><span class="grad-text">Theeraj</span> <span class="accent-serif">Subhakaar</span> A&nbsp;S</p>
         <p class="wm-in mt-3 font-display text-base sm:text-xl text-slate-600 dark:text-slate-300" style="animation-delay:.15s">Applied <span class="accent-serif text-2xl sm:text-3xl text-arch-blue dark:text-arch-cyan">AI</span> &amp; NLP engineer</p>
-        <p class="mt-5 font-mono text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-slate-600/80 dark:text-slate-400/80">
-          theeraj@archlinux
+        <p id="watermarkHost" class="mt-5 font-mono text-xs sm:text-sm font-semibold tracking-[0.22em] uppercase text-slate-600/80 dark:text-slate-400/80">
+          theeraj
         </p>
         <p class="mt-1 font-mono text-[11px] text-slate-500/85 dark:text-slate-500">
           Pick an app from the dock below or press Ctrl + K
@@ -347,9 +379,15 @@
       /* =====================================================================
          1. PORTFOLIO DATA (Compiled from about_me.md)
       ===================================================================== */
+      const HOST_TAG = (function () {
+        var chars = 'abcdefghjkmnpqrstuvwxyz23456789', s = '';
+        for (var i = 0; i < 4; i++) s += chars.charAt(Math.floor(Math.random() * chars.length));
+        return s;
+      })();
+
       const PROFILE = {
         name: 'Theeraj Subhakaar A S',
-        handle: 'theeraj@archlinux',
+        handle: 'theeraj@' + HOST_TAG,
         role: 'Data Science, NLP & Applied AI',
         company: 'Yuverse Private Limited',
         location: 'Chennai, Tamil Nadu, India',
@@ -358,6 +396,14 @@
         email: 'thrxsubhakaar@gmail.com',
         bio: 'Building practical NLP pipelines, applied LLM/RAG assistants, and production-ready data science systems. Currently working at Yuverse Private Limited in Chennai, focused on Python, FastAPI, NLP, and scalable ML workflows.',
       };
+
+      const SOCIAL_LINKS = [
+        { label: 'GitHub', url: 'https://github.com/thrx-annadurai' },
+        { label: 'LinkedIn', url: 'https://www.linkedin.com/in/theerajsubhakaaras/' },
+        { label: 'LeetCode', url: 'https://leetcode.com/u/baldman_thrx/' },
+        { label: 'HuggingFace', url: 'https://huggingface.co/thrxsubhakaar' },
+        { label: 'Kaggle', url: 'https://www.kaggle.com/theerajannadurai' },
+      ];
 
       const PROJECTS = [
         {
@@ -471,7 +517,7 @@
         {
           group: 'core/ml-nlp',
           label: 'Languages & ML / NLP',
-          color: 'text-arch-cyan',
+          color: 'text-arch-blue dark:text-arch-cyan',
           items: [
             'Python',
             'PyTorch',
@@ -488,7 +534,7 @@
         {
           group: 'extra/genai-mlops',
           label: 'GenAI, Explainability & MLOps',
-          color: 'text-arch-green',
+          color: 'text-emerald-600 dark:text-arch-green',
           items: [
             'Gemini (RAG Pipelines)',
             'Agentic AI & Harnesses',
@@ -502,7 +548,7 @@
         {
           group: 'community/api-web',
           label: 'APIs, Deployment & Systems',
-          color: 'text-arch-mauve',
+          color: 'text-purple-600 dark:text-arch-mauve',
           items: [
             'FastAPI (Async)',
             'Next.js / React',
@@ -514,31 +560,29 @@
         },
       ];
 
-      const ARCH_ASCII = [
-        '                  -`                  ',
-        '                 .o+`                 ',
-        '                `ooo/                 ',
-        '               `+oooo:                ',
-        '              `+oooooo:               ',
-        '              -+oooooo+:              ',
-        '            `/:-:++oooo+:             ',
-        '           `/++++/+++++++:            ',
-        '          `/++++++++++++++:           ',
-        '         `/+++ooooooooooooo/`         ',
-        '        ./ooosssso++osssssso+`        ',
-        '       .oossssso-````/ossssss+`       ',
-        '      -osssssso.      :ssssssso.      ',
-        '     :osssssss/        osssso+++.     ',
-        '    /ossssssss/        +ssssooo/-     ',
-        '  `/ossssso+/:-        -:/+osssso+-   ',
-        ' `+sso+:-`                 `.-/+oso:  ',
-        '`++:.                           `-/+/ ',
-        '.`                                 `/ ',
+      const THRX_ASCII = [
+        '    ████         ████         ',
+        '    ████         ████         ',
+        ' ███████████     ████  ██████ ',
+        ' ███████████     █████████████',
+        '    ████         ████     ████',
+        '    ████         ████     ████',
+        '    ████         ████     ████',
+        '    ████         ████     ████',
+        '                              ',
+        ' ███████████     ████     ████',
+        ' ███████████      ████   ████ ',
+        ' ████              █████████  ',
+        ' ████                █████    ',
+        ' ████                █████    ',
+        ' ████              █████████  ',
+        ' ████             ████   ████ ',
+        ' ████            ████     ████',
       ];
 
       const NEOFETCH_INFO = [
-        { k: null, v: '<span class="text-arch-cyan font-bold">theeraj</span><span class="text-slate-400">@</span><span class="text-arch-blue font-bold">archlinux</span>' },
-        { k: null, v: '<span class="text-slate-600">──────────────────────────</span>' },
+        { k: null, v: '<span class="text-arch-blue dark:text-arch-cyan font-bold">theeraj</span><span class="text-slate-400">@</span><span class="text-sky-700 dark:text-arch-blue font-bold">' + escapeHtml(HOST_TAG) + '</span>' },
+        { k: null, v: '<span class="text-slate-300 dark:text-slate-600">──────────────────────────</span>' },
         { k: 'Name', v: 'Theeraj Subhakaar A S' },
         { k: 'Role', v: 'Data Science, NLP &amp; Applied AI' },
         { k: 'Org', v: 'Yuverse Private Limited' },
@@ -714,7 +758,7 @@
           id: 'terminal',
           short: 'kitty',
           label: 'Terminal',
-          title: 'kitty — theeraj@archlinux:~',
+          title: 'kitty — theeraj@' + HOST_TAG + ':~',
           w: 740,
           h: 470,
           minW: 360,
@@ -762,7 +806,7 @@
           id: 'resume',
           short: 'resume',
           label: 'Resume',
-          title: 'resume — Experience, Research & Edu',
+          title: 'resume — Experience, Edu & Skills',
           w: 700,
           h: 490,
           minW: 360,
@@ -858,22 +902,23 @@
       function buildWindowContent(id) {
         if (id === 'terminal') {
           return (
-            '<div class="h-full flex flex-col bg-[#0b101b] text-slate-200 font-mono text-xs select-text">' +
+            '<div class="h-full flex flex-col bg-slate-50/95 dark:bg-[#0b101b] text-slate-800 dark:text-slate-200 font-mono text-xs select-text transition-colors">' +
               '<div id="termOutput" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3"></div>' +
-              '<div class="shrink-0 border-t border-slate-800/90 bg-[#0d1422] px-3.5 py-2.5">' +
+              '<div class="shrink-0 border-t border-slate-200 dark:border-slate-800/90 bg-white/90 dark:bg-[#0d1422] px-3.5 py-2.5">' +
                 '<form id="termForm" class="flex items-center gap-2">' +
-                  '<span class="text-arch-cyan font-semibold shrink-0">theeraj@arch</span>' +
-                  '<span class="text-slate-500 shrink-0">~</span>' +
-                  '<span class="text-arch-green font-bold shrink-0">❯</span>' +
-                  '<input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="type help, neofetch, open projects, tile..." class="flex-1 bg-transparent text-slate-100 placeholder-slate-500 focus:outline-none text-xs" />' +
+                  '<span class="text-arch-blue dark:text-arch-cyan font-semibold shrink-0">theeraj@' + escapeHtml(HOST_TAG) + '</span>' +
+                  '<span id="termCwd" class="text-slate-500 shrink-0">~</span>' +
+                  '<span class="text-emerald-600 dark:text-arch-green font-bold shrink-0">❯</span>' +
+                  '<input id="termInput" type="text" autocomplete="off" spellcheck="false" placeholder="help, ls -la, cat resume.md, curl api.github.com/users/thrx-annadurai, ping google.com..." class="flex-1 bg-transparent text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none text-xs" />' +
                 '</form>' +
                 '<div class="mt-2 flex flex-wrap items-center gap-1.5">' +
-                  '<button type="button" data-cmd="neofetch" class="rounded-md bg-arch-blue/20 hover:bg-arch-blue/35 text-arch-cyan px-2 py-0.5 text-[10px] transition-colors">neofetch</button>' +
-                  '<button type="button" data-cmd="help" class="rounded-md bg-white/5 hover:bg-white/15 px-2 py-0.5 text-[10px] text-slate-300 transition-colors">help</button>' +
-                  '<button type="button" data-cmd="open about" class="rounded-md bg-white/5 hover:bg-white/15 px-2 py-0.5 text-[10px] text-slate-300 transition-colors">open about</button>' +
-                  '<button type="button" data-cmd="open projects" class="rounded-md bg-white/5 hover:bg-white/15 px-2 py-0.5 text-[10px] text-slate-300 transition-colors">open projects</button>' +
-                  '<button type="button" data-cmd="tile" class="hidden sm:inline-block rounded-md bg-white/5 hover:bg-white/15 px-2 py-0.5 text-[10px] text-slate-300 transition-colors">tile</button>' +
-                  '<button type="button" data-cmd="clear" class="ml-auto rounded-md bg-white/5 hover:bg-rose-500/20 px-2 py-0.5 text-[10px] text-slate-400 hover:text-arch-rose transition-colors">clear</button>' +
+                  '<button type="button" data-cmd="neofetch" class="rounded-md bg-arch-blue/15 hover:bg-arch-blue/25 text-arch-blue dark:bg-arch-blue/20 dark:hover:bg-arch-blue/35 dark:text-arch-cyan px-2 py-0.5 text-[10px] transition-colors">neofetch</button>' +
+                  '<button type="button" data-cmd="help" class="rounded-md bg-slate-200/80 hover:bg-slate-300/80 text-slate-700 dark:bg-white/5 dark:hover:bg-white/15 dark:text-slate-300 px-2 py-0.5 text-[10px] transition-colors">help</button>' +
+                  '<button type="button" data-cmd="ls -la" class="rounded-md bg-slate-200/80 hover:bg-slate-300/80 text-slate-700 dark:bg-white/5 dark:hover:bg-white/15 dark:text-slate-300 px-2 py-0.5 text-[10px] transition-colors">ls -la</button>' +
+                  '<button type="button" data-cmd="cat resume.md | head -n 12" class="rounded-md bg-slate-200/80 hover:bg-slate-300/80 text-slate-700 dark:bg-white/5 dark:hover:bg-white/15 dark:text-slate-300 px-2 py-0.5 text-[10px] transition-colors">cat resume.md</button>' +
+                  '<button type="button" data-cmd="curl -s https://api.github.com/users/thrx-annadurai | head -n 10" class="hidden sm:inline-block rounded-md bg-slate-200/80 hover:bg-slate-300/80 text-slate-700 dark:bg-white/5 dark:hover:bg-white/15 dark:text-slate-300 px-2 py-0.5 text-[10px] transition-colors">curl</button>' +
+                  '<button type="button" data-cmd="ping -c 3 google.com" class="hidden sm:inline-block rounded-md bg-slate-200/80 hover:bg-slate-300/80 text-slate-700 dark:bg-white/5 dark:hover:bg-white/15 dark:text-slate-300 px-2 py-0.5 text-[10px] transition-colors">ping</button>' +
+                  '<button type="button" data-cmd="clear" class="ml-auto rounded-md bg-slate-200/80 hover:bg-rose-500/15 text-slate-500 hover:text-rose-600 dark:bg-white/5 dark:hover:bg-rose-500/20 dark:text-slate-400 dark:hover:text-arch-rose px-2 py-0.5 text-[10px] transition-colors">clear</button>' +
                 '</div>' +
               '</div>' +
             '</div>'
@@ -905,7 +950,8 @@
 
               '<div class="ab-ch ab-rise" style="--d:.1s">' + aboutNetSvg() + '</div>' +
               '<p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">' + escapeHtml(PROFILE.bio) + '</p>' +
-              aboutPipelineHtml() + aboutBuildHtml() + aboutRootsHtml() +
+              aboutPipelineHtml() +
+              aboutBuildHtml() + aboutRootsHtml() +
 
               '<div class="ab-ch ab-rise grid grid-cols-1 sm:grid-cols-2 gap-3">' +
                 '<div class="rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200 dark:border-arch-border p-3.5">' +
@@ -969,40 +1015,189 @@
         }
 
         if (id === 'resume') {
+          const experience = [
+            {
+              org: 'YuVerse (Yubi group)',
+              meta: 'Chennai, India · Nov 2025 – Present',
+              role: 'Data Scientist – I',
+              projects: [
+                {
+                  name: 'Document Classification Service (Primary Developer)',
+                  bullets: [
+                    'Classifies bank-statement transactions across categories (income, EMIs, utilities, merchant spend) with LLMs, replacing manual analyst review across regions.',
+                    'Cut repeat-prompt token cost via region-scoped explicit prompt caching with self-healing on mid-run cache deletion.',
+                    'Added self-hosted vLLM alongside Gemini behind a cost/latency provider scheduler with per-call tracking.',
+                    'Isolated concurrent runs by request_id and enabled end-to-end non-ASCII handling for non-English documents.',
+                  ],
+                  stack: ['FastAPI', 'asyncpg', 'SQLAlchemy[asyncio]', 'aioboto3', 'S3 / OCI', 'Gemini', 'vLLM'],
+                },
+                {
+                  name: 'Statement Dedupe & Merge Service (Primary Developer)',
+                  bullets: [
+                    'Merges overlapping, re-uploaded, or partial account statements into a clean ordered timeline while flagging coverage gaps.',
+                    'Built a configurable acceptance-rule engine (coverage windows, period-start validation, any/all account scoping) requiring zero code changes.',
+                    'Recorded pre-/post-processing failures to a PostgreSQL audit schema with non-blocking Slack ops alerts (5s webhook timeout).',
+                  ],
+                  stack: ['FastAPI', 'PostgreSQL', 'Helm / K8s', 'Vault', 'Slack'],
+                },
+                {
+                  name: 'Real-Time Agent Assist (Co-Developer)',
+                  bullets: [
+                    'Streams live call audio through Gemini Live with WebRTC-VAD turn-taking and barge-in handling for real-time agent nudges and lead qualification.',
+                    'Grounded policy, FAQ, and legal answers against a ChromaDB vector knowledge base to prevent hallucinations.',
+                    'Added unified request_id structured logging, stereo S3 recording, offline eval harness, and Indic + AWS Transcribe speaker-tagging fallback.',
+                  ],
+                  stack: ['Gemini Live', 'WebRTC-VAD', 'ChromaDB', 'WebSocket / TLS', 'AWS Transcribe', 'S3'],
+                },
+              ],
+            },
+            {
+              org: 'Yubi',
+              meta: 'Chennai, India · Sep 2025 – Nov 2025',
+              role: 'Data Scientist – I',
+              projects: [
+                {
+                  name: 'Document Classification Service (Primary Developer — Continued)',
+                  bullets: [
+                    'Migrated from fine-tuned small-parameter models to Gemini LLM inference with richer prompts and structured outputs, cutting mis-classification.',
+                    'Re-architected synchronous FastAPI flows into async batched processing with per-batch retry for multi-hundred-page statements.',
+                    'Added Pydantic structured-output schemas to constrain taxonomy drift and laid groundwork for multi-region config.',
+                  ],
+                },
+              ],
+            },
+            {
+              org: 'Yubi',
+              meta: 'Chennai, India · Mar 2025 – Aug 2025',
+              role: 'Data Scientist (Intern)',
+              projects: [
+                {
+                  name: 'Document Classification Service (Primary Developer — v0 Build)',
+                  bullets: [
+                    'Shipped v0 FastAPI service classifying bank-statement transactions using small trained-parameter models.',
+                    'Documented the hallucination ceiling of low-parameter models on noisy OCR text and prototyped the LLM upgrade path.',
+                    'Designed the initial PostgreSQL results schema and S3 storage layout for raw and processed statements.',
+                  ],
+                },
+              ],
+            },
+            {
+              org: 'AIML Analytics Solutions (OpenDataFabric)',
+              meta: 'Coimbatore, India · Jan 2025 – Mar 2025',
+              role: 'Backend Developer (Intern)',
+              bullets: [
+                'Built REST APIs with Django REST Framework on PostgreSQL; modeled schemas and queries via Django ORM.',
+                'Executed regression testing on API endpoints across environments.',
+              ],
+            },
+            {
+              org: 'S.R. Batliboi & Associates LLP',
+              meta: 'Chennai, India · Jul 2023 – Nov 2023',
+              role: 'Assurance Analyst (Intern)',
+              bullets: [
+                'Validated large-scale datasets for accuracy and compliance reporting.',
+                'Performed human-in-the-loop verification and cleanup of OCR extraction pipelines.',
+                'Explored generative imagery with Stable Diffusion for internal CSR initiatives; used Alteryx for data prep.',
+              ],
+            },
+          ];
+
+          const education = [
+            {
+              degree: 'Integrated M.Sc. Data Science',
+              school: 'Coimbatore Institute of Technology (Coimbatore, India) · 2020 – 2025',
+            },
+            {
+              degree: 'Class XII (Biology)',
+              school: 'Velammal Vidhyashram (Chennai, India) · 2019 – 2020',
+            },
+          ];
+
+          const resumeSkills = [
+            { label: 'Languages', items: ['Python', 'SQL'] },
+            { label: 'Backend', items: ['FastAPI', 'Django / DRF', 'Pydantic 2', 'asyncpg', 'SQLAlchemy[asyncio]', 'uvicorn'] },
+            { label: 'Data', items: ['PostgreSQL', 'ChromaDB', 'Amazon S3 / OCI Object Storage', 'Redis'] },
+            { label: 'GenAI & Infra', items: ['Gemini (google-genai)', 'Gemini Live', 'vLLM', 'WebRTC-VAD', 'AWS Transcribe', 'Helm / K8s', 'Vault'] },
+          ];
+
           return (
             '<div class="h-full overflow-y-auto p-5 sm:p-6 space-y-5 select-text">' +
-              '<!-- Experience -->' +
-              '<section class="space-y-2.5">' +
-                '<h2 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-arch-blue dark:text-arch-cyan">01 // Experience</h2>' +
-                '<div class="rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200 dark:border-arch-border p-4 space-y-2">' +
-                  '<div class="flex flex-wrap items-baseline justify-between gap-2">' +
-                    '<h3 class="text-sm font-bold text-slate-900 dark:text-white">Yuverse Private Limited</h3>' +
-                    '<span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">Chennai, India · Present</span>' +
-                  '</div>' +
-                  '<p class="font-mono text-xs text-arch-blue dark:text-arch-cyan">[Add Exact Job Title &amp; Start Date]</p>' +
-                  '<ul class="list-disc pl-4 space-y-1 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">' +
-                    '<li>Building production Python, FastAPI, NLP, and data pipeline workflows.</li>' +
-                    '<li>Designing real-time applied AI &amp; RAG capabilities for customer-facing operations.</li>' +
-                  '</ul>' +
+              '<!-- Profile -->' +
+              '<section class="space-y-2">' +
+                '<h2 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-arch-cyan">00 // Profile</h2>' +
+                '<div class="rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200 dark:border-arch-border p-4">' +
+                  '<p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">Data Scientist shipping production GenAI. Primary developer of async document-intelligence pipelines on FastAPI + PostgreSQL + S3 with concurrent Gemini and self-hosted vLLM; co-developer of a real-time voice assist on Gemini Live. Integrated M.Sc. Data Science, CIT.</p>' +
                 '</div>' +
               '</section>' +
 
-              '<!-- Research & Publications -->' +
+              '<!-- Experience -->' +
               '<section class="space-y-2.5">' +
-                '<h2 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-arch-green">02 // Research &amp; Publications</h2>' +
-                '<div class="rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200 dark:border-arch-border p-4 space-y-1.5">' +
-                  '<h3 class="text-sm font-bold text-slate-900 dark:text-white">Student Performance Analysis</h3>' +
-                  '<p class="text-xs text-slate-600 dark:text-slate-300">College research paper applying data analysis and predictive modeling to student performance outcomes.</p>' +
-                  '<p class="font-mono text-[11px] text-slate-500">[Add co-authors, year, &amp; publication venue/DOI]</p>' +
-                '</div>' +
+                '<h2 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-arch-blue dark:text-arch-cyan">01 // Experience</h2>' +
+                experience.map(function (job) {
+                  const projectsHtml = (job.projects || []).map(function (proj) {
+                    const stackHtml = proj.stack && proj.stack.length
+                      ? '<div class="flex flex-wrap gap-1 pt-1">' +
+                          proj.stack.map(function (s) {
+                            return '<span class="rounded-md bg-white/80 dark:bg-arch-bg/70 border border-slate-200 dark:border-arch-border px-1.5 py-0.5 font-mono text-[10px] text-slate-600 dark:text-slate-300">' + escapeHtml(s) + '</span>';
+                          }).join('') +
+                        '</div>'
+                      : '';
+                    return (
+                      '<div class="rounded-lg bg-white/60 dark:bg-white/[0.03] border border-slate-200/80 dark:border-arch-border/70 p-3 space-y-1.5">' +
+                        '<p class="text-xs font-semibold text-slate-900 dark:text-slate-100">' + escapeHtml(proj.name) + '</p>' +
+                        '<ul class="list-disc pl-4 space-y-1 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">' +
+                          proj.bullets.map(function (b) { return '<li>' + escapeHtml(b) + '</li>'; }).join('') +
+                        '</ul>' +
+                        stackHtml +
+                      '</div>'
+                    );
+                  }).join('');
+
+                  const bulletsHtml = job.bullets && job.bullets.length
+                    ? '<ul class="list-disc pl-4 space-y-1 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">' +
+                        job.bullets.map(function (b) { return '<li>' + escapeHtml(b) + '</li>'; }).join('') +
+                      '</ul>'
+                    : '';
+
+                  return (
+                    '<div class="rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200 dark:border-arch-border p-4 space-y-2.5">' +
+                      '<div class="flex flex-wrap items-baseline justify-between gap-2">' +
+                        '<h3 class="text-sm font-bold text-slate-900 dark:text-white">' + escapeHtml(job.org) + '</h3>' +
+                        '<span class="font-mono text-[11px] text-slate-500 dark:text-slate-400">' + escapeHtml(job.meta) + '</span>' +
+                      '</div>' +
+                      '<p class="font-mono text-xs text-arch-blue dark:text-arch-cyan">' + escapeHtml(job.role) + '</p>' +
+                      projectsHtml +
+                      bulletsHtml +
+                    '</div>'
+                  );
+                }).join('') +
               '</section>' +
 
               '<!-- Education -->' +
               '<section class="space-y-2.5">' +
-                '<h2 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-arch-yellow">03 // Education</h2>' +
-                '<div class="rounded-xl bg-slate-100/80 dark:bg-white/5 border border-dashed border-slate-300 dark:border-arch-border p-4 space-y-1">' +
-                  '<h3 class="text-sm font-bold text-slate-900 dark:text-white">[Your Degree &amp; Major]</h3>' +
-                  '<p class="font-mono text-xs text-slate-500">[College / University Name · Graduation Year]</p>' +
+                '<h2 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-arch-yellow">02 // Education</h2>' +
+                education.map(function (edu) {
+                  return (
+                    '<div class="rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200 dark:border-arch-border p-4 space-y-1">' +
+                      '<h3 class="text-sm font-bold text-slate-900 dark:text-white">' + escapeHtml(edu.degree) + '</h3>' +
+                      '<p class="font-mono text-xs text-slate-500 dark:text-slate-400">' + escapeHtml(edu.school) + '</p>' +
+                    '</div>'
+                  );
+                }).join('') +
+              '</section>' +
+
+              '<!-- Core Stack -->' +
+              '<section class="space-y-2.5">' +
+                '<h2 class="font-mono text-[11px] font-semibold uppercase tracking-wider text-purple-600 dark:text-arch-mauve">03 // Technical Skills</h2>' +
+                '<div class="rounded-xl bg-slate-100/80 dark:bg-white/5 border border-slate-200 dark:border-arch-border p-4 space-y-2">' +
+                  resumeSkills.map(function (grp) {
+                    return (
+                      '<div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs">' +
+                        '<span class="font-mono text-[11px] font-semibold text-arch-blue dark:text-arch-cyan">' + escapeHtml(grp.label) + ':</span>' +
+                        '<span class="text-slate-700 dark:text-slate-300">' + escapeHtml(grp.items.join(', ')) + '</span>' +
+                      '</div>'
+                    );
+                  }).join('') +
                 '</div>' +
               '</section>' +
             '</div>'
@@ -1020,11 +1215,10 @@
                 '<button type="button" data-copy="' + escapeHtml(PROFILE.email) + '" class="rounded-xl bg-arch-blue hover:bg-arch-blueHover px-3 py-1.5 text-xs font-medium text-white transition-colors">Copy Email</button>' +
               '</div>' +
 
-              '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">' +
-                '<button type="button" data-placeholder-link="GitHub" class="rounded-xl border border-slate-200 dark:border-arch-border hover:border-arch-blue p-2.5 text-center font-mono text-[11px] text-slate-700 dark:text-slate-300 transition-colors">GitHub</button>' +
-                '<button type="button" data-placeholder-link="LinkedIn" class="rounded-xl border border-slate-200 dark:border-arch-border hover:border-arch-blue p-2.5 text-center font-mono text-[11px] text-slate-700 dark:text-slate-300 transition-colors">LinkedIn</button>' +
-                '<button type="button" data-placeholder-link="Hugging Face" class="rounded-xl border border-slate-200 dark:border-arch-border hover:border-arch-blue p-2.5 text-center font-mono text-[11px] text-slate-700 dark:text-slate-300 transition-colors">HuggingFace</button>' +
-                '<button type="button" data-placeholder-link="Kaggle" class="rounded-xl border border-slate-200 dark:border-arch-border hover:border-arch-blue p-2.5 text-center font-mono text-[11px] text-slate-700 dark:text-slate-300 transition-colors">Kaggle</button>' +
+              '<div class="grid grid-cols-2 sm:grid-cols-5 gap-2">' +
+                SOCIAL_LINKS.map(function (s) {
+                  return '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-slate-200 dark:border-arch-border hover:border-arch-blue p-2.5 text-center font-mono text-[11px] text-slate-700 dark:text-slate-300 hover:text-arch-blue dark:hover:text-arch-cyan transition-colors">' + escapeHtml(s.label) + '</a>';
+                }).join('') +
               '</div>' +
 
               '<form id="mailForm" class="space-y-3">' +
@@ -1046,11 +1240,212 @@
       }
 
       /* =====================================================================
-         6. ANIMATED NEOFETCH + INTERACTIVE KITTY SHELL
+         6. ANIMATED NEOFETCH + INTERACTIVE KITTY SHELL (VFS, BASH, CURL, PING)
       ===================================================================== */
       let fetchRunId = 0;
       const cmdHistory = [];
       let historyIdx = -1;
+      const shellBootTime = Date.now();
+      let activeTermAbort = null;
+
+      const SHELL_ENV = {
+        USER: 'theeraj',
+        HOSTNAME: HOST_TAG,
+        HOME: '/home/theeraj',
+        SHELL: '/bin/zsh',
+        TERM: 'xterm-kitty',
+        LANG: 'en_US.UTF-8',
+        PATH: '/usr/local/bin:/usr/bin:/bin',
+        PWD: '/home/theeraj',
+        OLDPWD: '/home/theeraj',
+      };
+
+      const VFS_ROOT = (function buildInitialVfs() {
+        const file = function (content) { return { type: 'file', content: String(content), mtime: 'Dec 16 09:28' }; };
+        const dir = function (children) { return { type: 'dir', children: children || {}, mtime: 'Dec 16 09:28' }; };
+        const projFiles = {};
+        PROJECTS.forEach(function (p) {
+          projFiles[p.id + '.spec.md'] = file(
+            '# ' + p.title + '\n' +
+            'Domain: ' + p.domain + ' | Status: ' + p.status + ' (' + p.date + ')\n\n' +
+            p.summary + '\n\n' +
+            'Stack: ' + p.stack.join(', ') + '\n\n' +
+            'Highlights:\n' + p.highlights.map(function (h) { return '- ' + h; }).join('\n') + '\n\n' +
+            'Roadmap:\n' + p.roadmap.map(function (r) { return '- ' + r; }).join('\n')
+          );
+        });
+        return dir({
+          home: dir({
+            theeraj: dir({
+              'about.md': file(
+                '# ' + PROFILE.name + ' (' + PROFILE.handle + ')\n' +
+                PROFILE.role + ' · ' + PROFILE.company + ' (' + PROFILE.location + ')\n' +
+                'Roots: ' + PROFILE.roots + ' | Languages: ' + PROFILE.languages + '\n\n' +
+                PROFILE.bio
+              ),
+              'resume.md': file(
+                '# ' + PROFILE.name + ' — Data Scientist\n' +
+                'Chennai, India | ' + PROFILE.email + ' | https://linkedin.com/in/theerajsubhakaaras\n\n' +
+                '## Profile\n' +
+                'Data Scientist shipping production GenAI. Primary developer of async document-intelligence pipelines\n' +
+                'on FastAPI + PostgreSQL + S3 with concurrent Gemini and self-hosted vLLM; co-developer of a\n' +
+                'real-time voice assist on Gemini Live. Integrated M.Sc. Data Science, CIT.\n\n' +
+                '## Experience\n' +
+                '- Data Scientist - I @ YuVerse (Yubi group) [Nov 2025 - Present]\n' +
+                '  * Document Classification Service (FastAPI, asyncpg, S3/OCI, Gemini, vLLM)\n' +
+                '  * Statement Dedupe & Merge Service (FastAPI, PostgreSQL, Helm/K8s, Vault, Slack)\n' +
+                '  * Real-Time Agent Assist (Gemini Live, WebRTC-VAD, ChromaDB, AWS Transcribe, S3)\n' +
+                '- Data Scientist - I @ Yubi [Sep 2025 - Nov 2025]\n' +
+                '- Data Scientist (Intern) @ Yubi [Mar 2025 - Aug 2025]\n' +
+                '- Backend Developer (Intern) @ AIML Analytics Solutions [Jan 2025 - Mar 2025]\n' +
+                '- Assurance Analyst (Intern) @ S.R. Batliboi & Associates LLP [Jul 2023 - Nov 2023]\n\n' +
+                '## Education\n' +
+                '- Integrated M.Sc. Data Science, Coimbatore Institute of Technology (2020 - 2025)\n' +
+                '- Class XII (Biology), Velammal Vidhyashram (2019 - 2020)'
+              ),
+              'pacman.list': file(SKILL_GROUPS.map(function (g) { return g.group + ': ' + g.items.join(', '); }).join('\n')),
+              'contact.mail': file(
+                'Email: ' + PROFILE.email + '\n' +
+                SOCIAL_LINKS.map(function (s) { return s.label + ': ' + s.url; }).join('\n')
+              ),
+              '.zshrc': file('export EDITOR=nvim\nexport PATH="$HOME/.local/bin:$PATH"\nalias ll="ls -la"\n'),
+              '.config': dir({
+                hypr: dir({
+                  'hyprland.conf': file('monitor=,preferred,auto,1\nexec-once = waybar & dunst\nbind = CTRL, K, exec, rofi -show drun\n'),
+                }),
+              }),
+              projects: dir(projFiles),
+            }),
+          }),
+          etc: dir({
+            hostname: file(HOST_TAG + '\n'),
+            'os-release': file('NAME="thrxOS"\nPRETTY_NAME="' + HOST_TAG + ' Linux"\nID=' + HOST_TAG + '\n'),
+          }),
+          tmp: dir({}),
+        });
+      })();
+
+      function normalizePath(rawPath, base) {
+        let p = String(rawPath || '').trim();
+        if (!p || p === '~') return SHELL_ENV.HOME;
+        if (p.indexOf('~/') === 0) p = SHELL_ENV.HOME + p.slice(1);
+        if (p.charAt(0) !== '/') p = (base || SHELL_ENV.PWD) + '/' + p;
+        const parts = p.split('/');
+        const stack = [];
+        for (let i = 0; i < parts.length; i++) {
+          const seg = parts[i];
+          if (!seg || seg === '.') continue;
+          if (seg === '..') { if (stack.length) stack.pop(); }
+          else stack.push(seg);
+        }
+        return '/' + stack.join('/');
+      }
+
+      function getVfsNode(absPath) {
+        if (absPath === '/') return VFS_ROOT;
+        const parts = absPath.slice(1).split('/');
+        let cur = VFS_ROOT;
+        for (let i = 0; i < parts.length; i++) {
+          if (!cur || cur.type !== 'dir' || !Object.prototype.hasOwnProperty.call(cur.children, parts[i])) return null;
+          cur = cur.children[parts[i]];
+        }
+        return cur;
+      }
+
+      function getVfsParent(absPath) {
+        if (absPath === '/') return null;
+        const idx = absPath.lastIndexOf('/');
+        const parentPath = idx <= 0 ? '/' : absPath.slice(0, idx);
+        const name = absPath.slice(idx + 1);
+        const parent = getVfsNode(parentPath);
+        if (!parent || parent.type !== 'dir' || !name) return null;
+        return { parent: parent, name: name, parentPath: parentPath };
+      }
+
+      function displayCwd() {
+        if (SHELL_ENV.PWD === SHELL_ENV.HOME) return '~';
+        if (SHELL_ENV.PWD.indexOf(SHELL_ENV.HOME + '/') === 0) return '~' + SHELL_ENV.PWD.slice(SHELL_ENV.HOME.length);
+        return SHELL_ENV.PWD;
+      }
+
+      function syncTermPrompt() {
+        const el = document.getElementById('termCwd');
+        if (el) el.textContent = displayCwd();
+      }
+
+      function expandShellVars(str) {
+        return str.replace(/\$(\w+)|\$\{(\w+)\}/g, function (_, a, b) {
+          const k = a || b;
+          return Object.prototype.hasOwnProperty.call(SHELL_ENV, k) ? SHELL_ENV[k] : '';
+        });
+      }
+
+      function tokenizeArgs(segment) {
+        const args = [];
+        let cur = '';
+        let inTok = false;
+        let quote = null;
+        for (let i = 0; i < segment.length; i++) {
+          const ch = segment[i];
+          if (quote === "'") {
+            if (ch === "'") quote = null;
+            else cur += ch;
+            inTok = true;
+          } else if (quote === '"') {
+            if (ch === '"') quote = null;
+            else if (ch === '\\' && i + 1 < segment.length) cur += segment[++i];
+            else cur += ch;
+            inTok = true;
+          } else {
+            if (ch === "'" || ch === '"') { quote = ch; inTok = true; }
+            else if (ch === '\\' && i + 1 < segment.length) { cur += segment[++i]; inTok = true; }
+            else if (/\s/.test(ch)) {
+              if (inTok) { args.push(expandShellVars(cur)); cur = ''; inTok = false; }
+            } else { cur += ch; inTok = true; }
+          }
+        }
+        if (inTok) args.push(expandShellVars(cur));
+        return args;
+      }
+
+      function splitOutsideQuotes(str, seps) {
+        const out = [];
+        let buf = '';
+        let quote = null;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str[i];
+          if (quote) {
+            if (ch === quote) quote = null;
+            else if (quote === '"' && ch === '\\' && i + 1 < str.length) { buf += ch + str[++i]; continue; }
+            buf += ch;
+            continue;
+          }
+          if (ch === "'" || ch === '"') { quote = ch; buf += ch; continue; }
+          if (ch === '\\' && i + 1 < str.length) { buf += ch + str[++i]; continue; }
+          let matched = null;
+          for (let s = 0; s < seps.length; s++) {
+            if (str.slice(i, i + seps[s].length) === seps[s]) { matched = seps[s]; break; }
+          }
+          if (matched) {
+            out.push({ part: buf, sep: matched });
+            buf = '';
+            i += matched.length - 1;
+          } else {
+            buf += ch;
+          }
+        }
+        out.push({ part: buf, sep: null });
+        return out;
+      }
+
+      function globToRegex(pat) {
+        const esc = pat.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.');
+        return new RegExp('^' + esc + '$');
+      }
+
+      function formatPreOutput(text, cls) {
+        return '<pre class="whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed ' + (cls || 'text-slate-700 dark:text-slate-300') + '">' + escapeHtml(text) + '</pre>';
+      }
 
       function runNeofetchAnimation(clearFirst) {
         const scroll = document.getElementById('termOutput');
@@ -1061,11 +1456,11 @@
         const cmdLine = document.createElement('div');
         cmdLine.className = 'flex items-center gap-2 text-xs';
         cmdLine.innerHTML =
-          '<span class="text-arch-cyan font-semibold">theeraj@arch</span>' +
-          '<span class="text-slate-500">~</span>' +
-          '<span class="text-arch-green font-bold">❯</span>' +
-          '<span class="typed-cmd text-slate-100"></span>' +
-          '<span class="typed-cursor inline-block w-1.5 h-3.5 bg-arch-cyan animate-blink"></span>';
+          '<span class="text-arch-blue dark:text-arch-cyan font-semibold">theeraj@' + escapeHtml(HOST_TAG) + '</span>' +
+          '<span class="text-slate-500">' + escapeHtml(displayCwd()) + '</span>' +
+          '<span class="text-emerald-600 dark:text-arch-green font-bold">❯</span>' +
+          '<span class="typed-cmd text-slate-900 dark:text-slate-100"></span>' +
+          '<span class="typed-cursor inline-block w-1.5 h-3.5 bg-arch-blue dark:bg-arch-cyan animate-blink"></span>';
         scroll.appendChild(cmdLine);
 
         const typedSpan = cmdLine.querySelector('.typed-cmd');
@@ -1102,10 +1497,18 @@
           let row = 0;
           function revealRow() {
             if (myRun !== fetchRunId) return;
-            if (row < ARCH_ASCII.length) {
+            if (row < THRX_ASCII.length) {
               const line = document.createElement('div');
-              line.className = 'opacity-0 animate-lineReveal ' + (row < 9 ? 'text-arch-cyan' : 'text-arch-blue');
-              line.textContent = ARCH_ASCII[row];
+              const txt = THRX_ASCII[row];
+              if (row < 9) {
+                line.className = 'opacity-0 animate-lineReveal text-arch-blue dark:text-arch-cyan';
+                line.textContent = txt;
+              } else {
+                line.className = 'opacity-0 animate-lineReveal';
+                line.innerHTML =
+                  '<span class="text-sky-700 dark:text-arch-blue">' + escapeHtml(txt.slice(0, 15)) + '</span>' +
+                  '<span class="text-teal-600 dark:text-arch-teal">' + escapeHtml(txt.slice(15)) + '</span>';
+              }
               asciiPre.appendChild(line);
 
               if (row < NEOFETCH_INFO.length) {
@@ -1114,8 +1517,8 @@
                 infoLine.className = 'opacity-0 animate-lineReveal flex flex-wrap gap-x-1.5';
                 if (item.k) {
                   infoLine.innerHTML =
-                    '<span class="text-arch-cyan font-semibold">' + item.k + ':</span>' +
-                    '<span class="text-slate-200">' + item.v + '</span>';
+                    '<span class="text-arch-blue dark:text-arch-cyan font-semibold">' + item.k + ':</span>' +
+                    '<span class="text-slate-700 dark:text-slate-200">' + item.v + '</span>';
                 } else {
                   infoLine.innerHTML = item.v;
                 }
@@ -1141,9 +1544,9 @@
             } else {
               playSound('fetchDone');
               const hint = document.createElement('p');
-              hint.className = 'pt-1.5 text-[11px] text-slate-400 opacity-0 animate-lineReveal';
+              hint.className = 'pt-1.5 text-[11px] text-slate-500 dark:text-slate-400 opacity-0 animate-lineReveal';
               hint.innerHTML =
-                'Type <span class="text-arch-yellow">help</span>, <span class="text-arch-cyan">open projects</span>, <span class="text-arch-cyan">open about</span>, or press <span class="text-arch-green">Ctrl+K</span>.';
+                'Supports bash pipelines (<span class="text-arch-blue dark:text-arch-cyan">ls | grep</span>, <span class="text-arch-blue dark:text-arch-cyan">cat resume.md</span>, <span class="text-arch-blue dark:text-arch-cyan">curl</span>, <span class="text-arch-blue dark:text-arch-cyan">ping</span>). Type <span class="text-amber-600 dark:text-arch-yellow font-semibold">help</span> or press <span class="text-emerald-600 dark:text-arch-green font-semibold">Ctrl+K</span>.';
               scroll.appendChild(hint);
               scroll.scrollTop = scroll.scrollHeight;
             }
@@ -1154,7 +1557,523 @@
         typeNext();
       }
 
-      function executeCommand(raw) {
+      const SHELL_COMMANDS = [
+        'help', 'man', 'neofetch', 'clear', 'whoami', 'hostname', 'uname', 'date', 'uptime',
+        'pwd', 'cd', 'ls', 'tree', 'cat', 'head', 'tail', 'grep', 'wc', 'find', 'touch', 'mkdir',
+        'rm', 'cp', 'mv', 'echo', 'history', 'which', 'true', 'false',
+        'curl', 'ping', 'open', 'pacman', 'skills', 'tile', 'float', 'sound', 'unmute', 'mute', 'closeall',
+      ];
+
+      const RESTRICTED_COMMANDS = {
+        env: true, printenv: true, export: true, unset: true, set: true,
+        id: true, sudo: true, su: true, passwd: true, ssh: true, scp: true, chmod: true, chown: true,
+      };
+
+      function isWritablePath(absPath) {
+        return absPath.indexOf('/tmp/') === 0 && absPath.length > 5;
+      }
+
+      function writeDeniedMsg(cmdName, target) {
+        return cmdName + ': permission denied: \'' + target + '\' (read-only portfolio; writable scratch: /tmp)';
+      }
+
+      const PING_ALLOWED_HOSTS = { 'google.com': true, 'www.google.com': true };
+      const CURL_ALLOWED_HOSTS = {
+        'api.github.com': true,
+        'raw.githubusercontent.com': true,
+        'huggingface.co': true,
+        'google.com': true,
+        'www.google.com': true,
+      };
+
+      function isBlockedHost(host) {
+        const h = String(host || '').toLowerCase().replace(/^\[|\]$/g, '');
+        if (!h || h === 'localhost' || h === '::1' || h === '0.0.0.0') return true;
+        if (/^(127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(h)) return true;
+        if (/^172\.(1[6-9]|2\d|3[0-1])\./.test(h)) return true;
+        if (/\.(local|internal|localhost)$/.test(h)) return true;
+        return false;
+      }
+
+      async function runSingleCommand(tokens, stdin, streamEl, signal) {
+        if (!tokens.length) return { ok: true, text: '' };
+        const cmd = tokens[0];
+        const lower = cmd.toLowerCase();
+        const args = tokens.slice(1);
+
+        if (Object.prototype.hasOwnProperty.call(RESTRICTED_COMMANDS, lower)) {
+          return { ok: false, text: lower + ': permission denied (disabled in public guest sandbox)' };
+        }
+
+        if (lower === 'help' || lower === 'man') {
+          const text =
+            'FILESYSTEM & TEXT (read-only portfolio; writable scratch: /tmp)\n' +
+            '  pwd | cd <dir> | ls [-la] | tree | find [dir] [-name pat]\n' +
+            '  cat | head [-n N] | tail [-n N] | grep [-i|-n|-v|-c] <pat> | wc [-l|-w|-c]\n' +
+            '  touch | mkdir [-p] | rm [-r] | cp | mv | echo | > / >> (restricted to /tmp/*)\n\n' +
+            'NETWORK (ALLOWLISTED BROWSER FETCH / HTTPS RTT)\n' +
+            '  curl [-I|-i|-s|-o /tmp/file] <url>   (allowed: ./, api.github.com, huggingface.co, google.com)\n' +
+            '  ping [-c N] google.com               (restricted to google.com)\n\n' +
+            'SYSTEM & PORTFOLIO\n' +
+            '  whoami | hostname | uname [-a] | date | uptime | history | which\n' +
+            '  neofetch | open <app> | pacman -Q | tile | float | sound [on|off] | closeall | clear';
+          return { ok: true, text: text };
+        }
+
+        if (lower === 'true') return { ok: true, text: '' };
+        if (lower === 'false') return { ok: false, text: '' };
+        if (lower === 'whoami') return { ok: true, text: SHELL_ENV.USER + '\n' + PROFILE.name + ' — ' + PROFILE.role + ' · ' + PROFILE.company };
+        if (lower === 'hostname') return { ok: true, text: SHELL_ENV.HOSTNAME };
+        if (lower === 'date') return { ok: true, text: new Date().toString() };
+        if (lower === 'uptime') {
+          const secs = Math.floor((Date.now() - shellBootTime) / 1000);
+          const mins = Math.floor(secs / 60);
+          return { ok: true, text: ' ' + new Date().toTimeString().slice(0, 8) + ' up ' + (mins ? mins + ' min, ' : secs + ' sec, ') + ' 1 user,  load average: 0.14, 0.11, 0.09' };
+        }
+        if (lower === 'uname') {
+          const all = args.indexOf('-a') !== -1;
+          return { ok: true, text: all ? 'Linux ' + HOST_TAG + ' 6.12.4-1 #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux' : 'Linux' };
+        }
+        if (lower === 'pwd') return { ok: true, text: SHELL_ENV.PWD };
+        if (lower === 'history') {
+          return { ok: true, text: cmdHistory.slice().reverse().map(function (c, i) { return String(i + 1).padStart(4, ' ') + '  ' + c; }).join('\n') };
+        }
+        if (lower === 'which') {
+          if (!args.length) return { ok: false, text: 'which: missing argument' };
+          const out = [];
+          let ok = true;
+          args.forEach(function (a) {
+            if (SHELL_COMMANDS.indexOf(a.toLowerCase()) !== -1) out.push('/usr/bin/' + a);
+            else { out.push(a + ' not found'); ok = false; }
+          });
+          return { ok: ok, text: out.join('\n') };
+        }
+        if (lower === 'echo') {
+          const noNl = args[0] === '-n';
+          const text = (noNl ? args.slice(1) : args).join(' ');
+          return { ok: true, text: text };
+        }
+
+        if (lower === 'cd') {
+          const target = args[0] === '-' ? SHELL_ENV.OLDPWD : (args[0] || SHELL_ENV.HOME);
+          const abs = normalizePath(target);
+          const node = getVfsNode(abs);
+          if (!node) return { ok: false, text: 'cd: no such file or directory: ' + target };
+          if (node.type !== 'dir') return { ok: false, text: 'cd: not a directory: ' + target };
+          SHELL_ENV.OLDPWD = SHELL_ENV.PWD;
+          SHELL_ENV.PWD = abs;
+          syncTermPrompt();
+          return { ok: true, text: '' };
+        }
+
+        if (lower === 'ls') {
+          let showAll = false, longFmt = false, pathArg = null;
+          args.forEach(function (a) {
+            if (a.charAt(0) === '-') {
+              if (a.indexOf('a') !== -1) showAll = true;
+              if (a.indexOf('l') !== -1) longFmt = true;
+            } else pathArg = a;
+          });
+          const abs = normalizePath(pathArg || SHELL_ENV.PWD);
+          const node = getVfsNode(abs);
+          if (!node) return { ok: false, text: 'ls: cannot access \'' + (pathArg || '.') + '\': No such file or directory' };
+          if (node.type === 'file') {
+            return { ok: true, text: longFmt ? '-rw-r--r-- 1 theeraj theeraj ' + String(node.content.length).padStart(5, ' ') + ' ' + node.mtime + ' ' + abs.split('/').pop() : abs.split('/').pop() };
+          }
+          const names = Object.keys(node.children).filter(function (n) { return showAll || n.charAt(0) !== '.'; }).sort();
+          if (longFmt) {
+            const lines = names.map(function (n) {
+              const ch = node.children[n];
+              const perm = ch.type === 'dir' ? 'drwxr-xr-x' : '-rw-r--r--';
+              const sz = ch.type === 'dir' ? 4096 : ch.content.length;
+              return perm + ' 1 theeraj theeraj ' + String(sz).padStart(5, ' ') + ' ' + (ch.mtime || 'Dec 16 09:28') + ' ' + n + (ch.type === 'dir' ? '/' : '');
+            });
+            return { ok: true, text: 'total ' + names.length + '\n' + lines.join('\n') };
+          }
+          if (!names.length) return { ok: true, text: '' };
+          const html = '<div class="flex flex-wrap gap-x-4 gap-y-1">' + names.map(function (n) {
+            const ch = node.children[n];
+            const cls = ch.type === 'dir' ? 'text-arch-blue dark:text-arch-cyan font-semibold' : n.indexOf('.md') !== -1 ? 'text-emerald-600 dark:text-arch-green' : n.charAt(0) === '.' ? 'text-slate-500 dark:text-slate-400' : 'text-slate-800 dark:text-slate-200';
+            return '<span class="' + cls + '">' + escapeHtml(n + (ch.type === 'dir' ? '/' : '')) + '</span>';
+          }).join('') + '</div>';
+          return { ok: true, text: names.map(function (n) { return n + (node.children[n].type === 'dir' ? '/' : ''); }).join('  '), html: html };
+        }
+
+        if (lower === 'tree') {
+          const abs = normalizePath(args[0] || SHELL_ENV.PWD);
+          const root = getVfsNode(abs);
+          if (!root || root.type !== 'dir') return { ok: false, text: 'tree: \'' + (args[0] || '.') + '\' [error opening dir]' };
+          const lines = [args[0] || displayCwd()];
+          function walk(dirNode, prefix) {
+            const keys = Object.keys(dirNode.children).filter(function (k) { return k.charAt(0) !== '.'; }).sort();
+            keys.forEach(function (k, idx) {
+              const last = idx === keys.length - 1;
+              const ch = dirNode.children[k];
+              lines.push(prefix + (last ? '└── ' : '├── ') + k + (ch.type === 'dir' ? '/' : ''));
+              if (ch.type === 'dir') walk(ch, prefix + (last ? '    ' : '│   '));
+            });
+          }
+          walk(root, '');
+          return { ok: true, text: lines.join('\n') };
+        }
+
+        if (lower === 'find') {
+          const startPath = args[0] && args[0].charAt(0) !== '-' ? args[0] : '.';
+          const nameIdx = args.indexOf('-name');
+          const pat = nameIdx !== -1 && args[nameIdx + 1] ? globToRegex(args[nameIdx + 1]) : null;
+          const abs = normalizePath(startPath);
+          const node = getVfsNode(abs);
+          if (!node) return { ok: false, text: 'find: \'' + startPath + '\': No such file or directory' };
+          const found = [];
+          function walkFind(cur, rel) {
+            if (!pat || pat.test(rel.split('/').pop())) found.push(rel);
+            if (cur.type === 'dir') {
+              Object.keys(cur.children).sort().forEach(function (k) {
+                walkFind(cur.children[k], rel === '.' ? './' + k : (rel === '/' ? '/' + k : rel + '/' + k));
+              });
+            }
+          }
+          walkFind(node, startPath);
+          return { ok: true, text: found.join('\n') };
+        }
+
+        function readFilesOrStdin(fileArgs) {
+          if (!fileArgs.length) return { ok: true, text: stdin || '' };
+          const out = [];
+          for (let i = 0; i < fileArgs.length; i++) {
+            const abs = normalizePath(fileArgs[i]);
+            const n = getVfsNode(abs);
+            if (!n) return { ok: false, text: cmd + ': ' + fileArgs[i] + ': No such file or directory' };
+            if (n.type === 'dir') return { ok: false, text: cmd + ': ' + fileArgs[i] + ': Is a directory' };
+            out.push(n.content);
+          }
+          return { ok: true, text: out.join('\n') };
+        }
+
+        if (lower === 'cat') return readFilesOrStdin(args);
+
+        if (lower === 'head' || lower === 'tail') {
+          let n = 10;
+          const files = [];
+          for (let i = 0; i < args.length; i++) {
+            if (args[i] === '-n' && args[i + 1]) { n = Math.max(1, parseInt(args[++i], 10) || 10); }
+            else if (/^-\d+$/.test(args[i])) { n = Math.max(1, parseInt(args[i].slice(1), 10) || 10); }
+            else files.push(args[i]);
+          }
+          const src = readFilesOrStdin(files);
+          if (!src.ok) return src;
+          const lines = src.text.split('\n');
+          return { ok: true, text: (lower === 'head' ? lines.slice(0, n) : lines.slice(-n)).join('\n') };
+        }
+
+        if (lower === 'grep') {
+          let icase = false, lineNum = false, invert = false, countOnly = false;
+          const rest = [];
+          args.forEach(function (a) {
+            if (a.charAt(0) === '-' && a.length > 1) {
+              if (a.indexOf('i') !== -1) icase = true;
+              if (a.indexOf('n') !== -1) lineNum = true;
+              if (a.indexOf('v') !== -1) invert = true;
+              if (a.indexOf('c') !== -1) countOnly = true;
+            } else rest.push(a);
+          });
+          if (!rest.length) return { ok: false, text: 'usage: grep [-i|-n|-v|-c] <pattern> [file...]' };
+          let re;
+          try { re = new RegExp(rest[0], icase ? 'i' : ''); }
+          catch (e) { return { ok: false, text: 'grep: invalid pattern: ' + rest[0] }; }
+          const src = readFilesOrStdin(rest.slice(1));
+          if (!src.ok) return src;
+          const matched = [];
+          src.text.split('\n').forEach(function (line, idx) {
+            const hit = re.test(line);
+            if (invert ? !hit : hit) matched.push(lineNum ? (idx + 1) + ':' + line : line);
+          });
+          if (countOnly) return { ok: true, text: String(matched.length) };
+          return { ok: matched.length > 0, text: matched.join('\n') };
+        }
+
+        if (lower === 'wc') {
+          let fL = false, fW = false, fC = false;
+          const files = [];
+          args.forEach(function (a) {
+            if (a.charAt(0) === '-') {
+              if (a.indexOf('l') !== -1) fL = true;
+              if (a.indexOf('w') !== -1) fW = true;
+              if (a.indexOf('c') !== -1) fC = true;
+            } else files.push(a);
+          });
+          if (!fL && !fW && !fC) fL = fW = fC = true;
+          const src = readFilesOrStdin(files);
+          if (!src.ok) return src;
+          const txt = src.text;
+          const lc = txt ? txt.split('\n').length : 0;
+          const wcCount = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+          const cc = txt.length;
+          const cols = [];
+          if (fL) cols.push(String(lc));
+          if (fW) cols.push(String(wcCount));
+          if (fC) cols.push(String(cc));
+          if (files.length === 1) cols.push(files[0]);
+          return { ok: true, text: cols.join('  ') };
+        }
+
+        if (lower === 'touch') {
+          if (!args.length) return { ok: false, text: 'touch: missing file operand' };
+          for (let i = 0; i < args.length; i++) {
+            const abs = normalizePath(args[i]);
+            if (!isWritablePath(abs)) return { ok: false, text: writeDeniedMsg('touch', args[i]) };
+            const existing = getVfsNode(abs);
+            if (existing) { existing.mtime = 'Dec 16 ' + new Date().toTimeString().slice(0, 5); continue; }
+            const info = getVfsParent(abs);
+            if (!info) return { ok: false, text: 'touch: cannot touch \'' + args[i] + '\': No such directory' };
+            info.parent.children[info.name] = { type: 'file', content: '', mtime: 'Dec 16 ' + new Date().toTimeString().slice(0, 5) };
+          }
+          return { ok: true, text: '' };
+        }
+
+        if (lower === 'mkdir') {
+          const parents = args.indexOf('-p') !== -1;
+          const dirs = args.filter(function (a) { return a !== '-p'; });
+          if (!dirs.length) return { ok: false, text: 'mkdir: missing operand' };
+          for (let i = 0; i < dirs.length; i++) {
+            const abs = normalizePath(dirs[i]);
+            if (!isWritablePath(abs)) return { ok: false, text: writeDeniedMsg('mkdir', dirs[i]) };
+            if (getVfsNode(abs)) { if (!parents) return { ok: false, text: 'mkdir: cannot create directory \'' + dirs[i] + '\': File exists' }; continue; }
+            if (parents) {
+              const parts = abs.slice(1).split('/');
+              let cur = VFS_ROOT;
+              for (let j = 0; j < parts.length; j++) {
+                if (!cur.children[parts[j]]) cur.children[parts[j]] = { type: 'dir', children: {}, mtime: 'Dec 16 09:30' };
+                cur = cur.children[parts[j]];
+              }
+            } else {
+              const info = getVfsParent(abs);
+              if (!info) return { ok: false, text: 'mkdir: cannot create directory \'' + dirs[i] + '\': No such file or directory' };
+              info.parent.children[info.name] = { type: 'dir', children: {}, mtime: 'Dec 16 09:30' };
+            }
+          }
+          return { ok: true, text: '' };
+        }
+
+        if (lower === 'rm') {
+          const rec = args.some(function (a) { return /^-[rf]+$/i.test(a) && (a.indexOf('r') !== -1 || a.indexOf('R') !== -1); });
+          const targets = args.filter(function (a) { return a.charAt(0) !== '-'; });
+          if (!targets.length) return { ok: false, text: 'rm: missing operand' };
+          for (let i = 0; i < targets.length; i++) {
+            const abs = normalizePath(targets[i]);
+            if (!isWritablePath(abs)) return { ok: false, text: writeDeniedMsg('rm', targets[i]) };
+            const node = getVfsNode(abs);
+            if (!node) return { ok: false, text: 'rm: cannot remove \'' + targets[i] + '\': No such file or directory' };
+            if (node.type === 'dir' && !rec) return { ok: false, text: 'rm: cannot remove \'' + targets[i] + '\': Is a directory (use -r)' };
+            const info = getVfsParent(abs);
+            if (info) delete info.parent.children[info.name];
+          }
+          return { ok: true, text: '' };
+        }
+
+        if (lower === 'cp' || lower === 'mv') {
+          if (args.length < 2) return { ok: false, text: lower + ': missing file operand' };
+          const srcAbs = normalizePath(args[0]);
+          const srcNode = getVfsNode(srcAbs);
+          if (!srcNode) return { ok: false, text: lower + ': cannot stat \'' + args[0] + '\': No such file or directory' };
+          if (lower === 'mv' && !isWritablePath(srcAbs)) return { ok: false, text: writeDeniedMsg('mv', args[0]) };
+          let dstAbs = normalizePath(args[1]);
+          const dstNode = getVfsNode(dstAbs);
+          if (dstNode && dstNode.type === 'dir') dstAbs = normalizePath(srcAbs.split('/').pop(), dstAbs);
+          if (!isWritablePath(dstAbs)) return { ok: false, text: writeDeniedMsg(lower, args[1]) };
+          const dstInfo = getVfsParent(dstAbs);
+          if (!dstInfo) return { ok: false, text: lower + ': cannot create \'' + args[1] + '\': No such directory' };
+          dstInfo.parent.children[dstInfo.name] = JSON.parse(JSON.stringify(srcNode));
+          if (lower === 'mv') {
+            const srcInfo = getVfsParent(srcAbs);
+            if (srcInfo) delete srcInfo.parent.children[srcInfo.name];
+          }
+          return { ok: true, text: '' };
+        }
+
+        if (lower === 'curl') {
+          let headOnly = false, includeHeaders = false, silent = false, method = 'GET', bodyData = null, outFile = null, targetUrl = null;
+          const headers = {};
+          for (let i = 0; i < args.length; i++) {
+            const a = args[i];
+            if (a === '-I' || a === '--head') { headOnly = true; method = 'HEAD'; }
+            else if (a === '-i' || a === '--include') includeHeaders = true;
+            else if (a === '-s' || a === '--silent') silent = true;
+            else if (a === '-L' || a === '--location') {}
+            else if ((a === '-X' || a === '--request') && args[i + 1]) method = args[++i].toUpperCase();
+            else if ((a === '-H' || a === '--header') && args[i + 1]) {
+              const h = args[++i];
+              const col = h.indexOf(':');
+              if (col > 0) headers[h.slice(0, col).trim()] = h.slice(col + 1).trim();
+            } else if ((a === '-d' || a === '--data') && args[i + 1]) {
+              bodyData = args[++i];
+              if (method === 'GET') method = 'POST';
+            } else if ((a === '-o' || a === '--output') && args[i + 1]) {
+              outFile = args[++i];
+            } else if (a.charAt(0) !== '-') {
+              targetUrl = a;
+            }
+          }
+          if (!targetUrl) return { ok: false, text: 'curl: try \'curl -s https://api.github.com/users/thrx-annadurai\' or \'curl -I ./index.html\'' };
+          if (targetUrl.indexOf('//') === 0 || (/^[a-z]+:\/\//i.test(targetUrl) && !/^https?:\/\//i.test(targetUrl))) {
+            return { ok: false, text: 'curl: protocol restricted in guest sandbox (http/https or relative ./ only)' };
+          }
+          const isRel = targetUrl.charAt(0) === '.' || targetUrl.charAt(0) === '/';
+          if (!isRel && !/^https?:\/\//i.test(targetUrl)) {
+            targetUrl = 'https://' + targetUrl;
+          }
+          if (!isRel) {
+            try {
+              const u = new URL(targetUrl);
+              const host = u.hostname.toLowerCase();
+              if (isBlockedHost(host) || !Object.prototype.hasOwnProperty.call(CURL_ALLOWED_HOSTS, host)) {
+                return {
+                  ok: false,
+                  text: 'curl: host not permitted in guest sandbox: ' + host + '\nAllowed hosts: api.github.com, huggingface.co, google.com, or relative ./ paths',
+                };
+              }
+            } catch (e) {
+              return { ok: false, text: 'curl: invalid URL: ' + targetUrl };
+            }
+          }
+          if (outFile && !isWritablePath(normalizePath(outFile))) {
+            return { ok: false, text: writeDeniedMsg('curl', outFile) };
+          }
+          const t0 = performance.now();
+          try {
+            const res = await fetch(targetUrl, { method: method, headers: headers, body: bodyData, signal: signal });
+            const ms = Math.round(performance.now() - t0);
+            const hdrLines = ['HTTP/2 ' + res.status + ' ' + (res.statusText || 'OK') + '  (' + ms + ' ms)'];
+            res.headers.forEach(function (v, k) { hdrLines.push(k + ': ' + v); });
+            if (headOnly) return { ok: res.ok, text: hdrLines.join('\n') };
+            let text = await res.text();
+            const ct = res.headers.get('content-type') || '';
+            if (ct.indexOf('json') !== -1) {
+              try { text = JSON.stringify(JSON.parse(text), null, 2); } catch (e) {}
+            }
+            if (outFile) {
+              const absOut = normalizePath(outFile);
+              const info = getVfsParent(absOut);
+              if (!info) return { ok: false, text: 'curl: cannot write to ' + outFile };
+              info.parent.children[info.name] = { type: 'file', content: text, mtime: 'Dec 16 09:30' };
+              return { ok: true, text: silent ? '' : 'Saved ' + text.length + ' bytes to ' + outFile + ' (' + ms + ' ms)' };
+            }
+            const clipped = text.length > 6000 ? text.slice(0, 6000) + '\n... [truncated ' + (text.length - 6000) + ' bytes]' : text;
+            return { ok: res.ok, text: (includeHeaders ? hdrLines.join('\n') + '\n\n' : '') + clipped };
+          } catch (err) {
+            if (err && err.name === 'AbortError') return { ok: false, text: '^C (curl aborted)' };
+            return {
+              ok: false,
+              text: 'curl: (browser fetch failed for ' + targetUrl + ')\n' +
+                'Cause: ' + (err && err.message ? err.message : 'Network or CORS policy blocked cross-origin read.') + '\n' +
+                'Tip: Try a CORS-enabled API such as:\n  curl https://api.github.com/users/thrx-annadurai\n  curl -I ./index.html',
+            };
+          }
+        }
+
+        if (lower === 'ping') {
+          let count = 4;
+          let hostArg = null;
+          for (let i = 0; i < args.length; i++) {
+            if (args[i] === '-c' && args[i + 1]) count = Math.max(1, Math.min(20, parseInt(args[++i], 10) || 4));
+            else if (args[i].charAt(0) !== '-') hostArg = args[i];
+          }
+          if (!hostArg) return { ok: false, text: 'usage: ping [-c count] google.com' };
+          let cleanHost = '';
+          try {
+            cleanHost = new URL('https://' + hostArg.replace(/^https?:\/\//i, '')).hostname.toLowerCase();
+          } catch (e) {
+            return { ok: false, text: 'ping: invalid host: ' + hostArg };
+          }
+          if (isBlockedHost(cleanHost) || !Object.prototype.hasOwnProperty.call(PING_ALLOWED_HOSTS, cleanHost)) {
+            return { ok: false, text: 'ping: host not permitted in guest sandbox: ' + cleanHost + ' (allowed: google.com)' };
+          }
+          const probeUrl = 'https://' + cleanHost + '/';
+          const pre = document.createElement('pre');
+          pre.className = 'whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-slate-700 dark:text-slate-300';
+          pre.textContent = 'PING ' + cleanHost + ' (' + probeUrl + ') — HTTPS RTT probe (raw ICMP unavailable in browser)\n';
+          if (streamEl) streamEl.appendChild(pre);
+
+          const rtts = [];
+          let sent = 0;
+          for (let seq = 1; seq <= count; seq++) {
+            if (signal && signal.aborted) break;
+            sent++;
+            const t0 = performance.now();
+            try {
+              await fetch(probeUrl + (probeUrl.indexOf('?') === -1 ? '?_p=' : '&_p=') + Date.now() + seq, {
+                mode: 'no-cors',
+                cache: 'no-store',
+                signal: signal,
+              });
+              const rtt = (performance.now() - t0).toFixed(1);
+              rtts.push(parseFloat(rtt));
+              pre.textContent += '64 bytes from ' + cleanHost + ': https_seq=' + seq + ' time=' + rtt + ' ms\n';
+            } catch (err) {
+              if (err && err.name === 'AbortError') {
+                pre.textContent += '^C\n';
+                break;
+              }
+              pre.textContent += 'Request timeout / unreachable for https_seq=' + seq + '\n';
+            }
+            const sc = document.getElementById('termOutput');
+            if (sc) sc.scrollTop = sc.scrollHeight;
+            if (seq < count && !(signal && signal.aborted)) {
+              await new Promise(function (res) {
+                const tid = setTimeout(res, 500);
+                if (signal) signal.addEventListener('abort', function () { clearTimeout(tid); res(); }, { once: true });
+              });
+            }
+          }
+          const loss = sent ? Math.round(((sent - rtts.length) / sent) * 100) : 0;
+          pre.textContent += '\n--- ' + cleanHost + ' ping statistics ---\n';
+          pre.textContent += sent + ' probes transmitted, ' + rtts.length + ' received, ' + loss + '% packet loss\n';
+          if (rtts.length) {
+            const min = Math.min.apply(null, rtts).toFixed(1);
+            const max = Math.max.apply(null, rtts).toFixed(1);
+            const avg = (rtts.reduce(function (a, b) { return a + b; }, 0) / rtts.length).toFixed(1);
+            pre.textContent += 'rtt min/avg/max = ' + min + '/' + avg + '/' + max + ' ms';
+          }
+          return { ok: rtts.length > 0, text: pre.textContent, streamed: true };
+        }
+
+        if (lower === 'pacman' || lower === 'skills') {
+          if (lower === 'skills' || args.indexOf('-Q') !== -1 || args.indexOf('-q') !== -1 || !args.length) {
+            return {
+              ok: true,
+              text: SKILL_GROUPS.map(function (g) { return g.group + ': ' + g.items.join(', '); }).join('\n'),
+              html: SKILL_GROUPS.map(function (g) {
+                return '<div><span class="' + g.color + '">' + g.group + '</span>: ' + escapeHtml(g.items.join(', ')) + '</div>';
+              }).join(''),
+            };
+          }
+          return { ok: false, text: 'pacman: try \'pacman -Q\'' };
+        }
+
+        if (lower === 'tile') { tileWindows(); return { ok: true, text: 'Tiled open windows in Hyprland grid.' }; }
+        if (lower === 'float') { floatWindows(); return { ok: true, text: 'Switched open windows to floating cascade.' }; }
+        if (lower === 'closeall') { closeAllWindows(); return { ok: true, text: 'Closed all windows.' }; }
+        if (lower === 'sound' || lower === 'unmute' || lower === 'mute') {
+          const on = lower === 'mute' ? false : (args[0] === 'off' ? false : args[0] === 'on' ? true : !soundEngine.enabled);
+          setSoundEnabled(on, false);
+          return { ok: true, text: 'PipeWire UI sounds: ' + (soundEngine.enabled ? 'ON' : 'OFF') + '.' };
+        }
+
+        if (lower === 'open') {
+          const target = (args[0] || '').toLowerCase();
+          const aliases = { mail: 'contact', stack: 'skills', pacman: 'skills', kitty: 'terminal', term: 'terminal', exp: 'resume', experience: 'resume' };
+          const resolved = aliases[target] || target;
+          if (wm.windows[resolved] && resolved !== 'inspector') {
+            openWindow(resolved);
+            return { ok: true, text: 'Launched ' + resolved + '.' };
+          }
+          return { ok: false, text: 'open: unknown app \'' + target + '\' (try: about, projects, skills, resume, contact)' };
+        }
+
+        return { ok: false, text: 'zsh: command not found: ' + cmd + ' — type help.' };
+      }
+
+      async function executeCommand(raw) {
         const cmd = raw.trim();
         if (!cmd) return;
         cmdHistory.unshift(cmd);
@@ -1165,6 +2084,7 @@
         const lower = cmd.toLowerCase();
 
         if (lower === 'clear') {
+          if (activeTermAbort) { activeTermAbort.abort(); activeTermAbort = null; }
           fetchRunId++;
           scroll.innerHTML = '';
           playSound('cmdOk');
@@ -1179,88 +2099,102 @@
         block.className = 'space-y-1.5';
         block.innerHTML =
           '<div class="flex items-center gap-2">' +
-            '<span class="text-arch-cyan font-semibold">theeraj@arch</span>' +
-            '<span class="text-slate-500">~</span>' +
-            '<span class="text-arch-green font-bold">❯</span>' +
-            '<span class="text-white">' + escapeHtml(cmd) + '</span>' +
+            '<span class="text-arch-blue dark:text-arch-cyan font-semibold">theeraj@' + escapeHtml(HOST_TAG) + '</span>' +
+            '<span class="text-slate-500">' + escapeHtml(displayCwd()) + '</span>' +
+            '<span class="text-emerald-600 dark:text-arch-green font-bold">❯</span>' +
+            '<span class="text-slate-900 dark:text-white">' + escapeHtml(cmd) + '</span>' +
           '</div>';
 
         const out = document.createElement('div');
-        out.className = 'pl-3 text-slate-300 space-y-0.5 text-[11px] leading-relaxed';
-
-        if (lower === 'help') {
-          playSound('cmdOk');
-          out.innerHTML =
-            '<div><span class="text-arch-cyan">neofetch</span>          replay animated Arch fetch</div>' +
-            '<div><span class="text-arch-cyan">open &lt;app&gt;</span>       about | projects | skills | resume | contact</div>' +
-            '<div><span class="text-arch-cyan">ls</span>                list portfolio windows &amp; specs</div>' +
-            '<div><span class="text-arch-cyan">pacman -Q</span>         list core installed packages</div>' +
-            '<div><span class="text-arch-cyan">tile / float</span>      arrange open windows</div>' +
-            '<div><span class="text-arch-cyan">sound [on|off]</span>    toggle PipeWire UI sound effects</div>' +
-            '<div><span class="text-arch-cyan">closeall</span>          clear current workspace</div>' +
-            '<div><span class="text-arch-cyan">whoami / clear</span>    identity summary / clear shell</div>';
-        } else if (lower === 'whoami') {
-          playSound('cmdOk');
-          out.innerHTML =
-            '<div class="text-white font-semibold">' + escapeHtml(PROFILE.name) + '</div>' +
-            '<div>' + escapeHtml(PROFILE.role) + ' · ' + escapeHtml(PROFILE.company) + ' (Chennai)</div>';
-        } else if (lower === 'ls') {
-          playSound('cmdOk');
-          out.innerHTML =
-            '<div class="flex flex-wrap gap-x-4 gap-y-1">' +
-              '<span class="text-arch-cyan font-semibold">projects/</span>' +
-              '<span class="text-arch-cyan font-semibold">about.md</span>' +
-              '<span class="text-arch-green">pacman.list</span>' +
-              '<span class="text-arch-yellow">resume.service</span>' +
-              '<span>contact.mail</span>' +
-            '</div>';
-        } else if (lower === 'pacman -q' || lower === 'skills') {
-          playSound('cmdOk');
-          out.innerHTML = SKILL_GROUPS.map(function (g) {
-            return '<div><span class="' + g.color + '">' + g.group + '</span>: ' + g.items.join(', ') + '</div>';
-          }).join('');
-        } else if (lower === 'tile') {
-          tileWindows();
-          out.innerHTML = 'Tiled open windows in Hyprland grid.';
-        } else if (lower === 'float') {
-          floatWindows();
-          out.innerHTML = 'Switched open windows to floating cascade.';
-        } else if (lower === 'closeall') {
-          closeAllWindows();
-          return;
-        } else if (lower === 'sound' || lower === 'sound on' || lower === 'unmute') {
-          setSoundEnabled(lower === 'sound' ? !soundEngine.enabled : true, false);
-          out.innerHTML = 'PipeWire UI sounds: <span class="text-arch-green">' + (soundEngine.enabled ? 'ON' : 'OFF') + '</span>.';
-        } else if (lower === 'sound off' || lower === 'mute') {
-          setSoundEnabled(false, false);
-          out.innerHTML = 'PipeWire UI sounds: <span class="text-slate-400">MUTED</span>.';
-        } else if (lower.indexOf('open ') === 0) {
-          const target = lower.replace('open ', '').trim();
-          const aliases = {
-            mail: 'contact',
-            stack: 'skills',
-            pacman: 'skills',
-            kitty: 'terminal',
-            term: 'terminal',
-            exp: 'resume',
-            experience: 'resume',
-          };
-          const resolved = aliases[target] || target;
-          if (wm.windows[resolved] && resolved !== 'inspector') {
-            openWindow(resolved);
-            out.innerHTML = 'Launched <span class="text-arch-green">' + escapeHtml(resolved) + '</span>.';
-          } else {
-            playSound('error');
-            out.innerHTML = '<span class="text-arch-rose">unknown app:</span> ' + escapeHtml(target) + ' (try: about, projects, skills, resume, contact)';
-          }
-        } else {
-          playSound('error');
-          out.innerHTML = '<span class="text-arch-rose">zsh: command not found:</span> ' + escapeHtml(cmd) + ' — type <span class="text-arch-yellow">help</span>.';
-        }
-
+        out.className = 'pl-3 text-slate-700 dark:text-slate-300 space-y-1 text-[11px] leading-relaxed';
         block.appendChild(out);
         scroll.appendChild(block);
         scroll.scrollTop = scroll.scrollHeight;
+
+        if (activeTermAbort) activeTermAbort.abort();
+        const ac = new AbortController();
+        activeTermAbort = ac;
+
+        const chains = splitOutsideQuotes(cmd, ['&&', ';']);
+        let lastOk = true;
+        for (let c = 0; c < chains.length; c++) {
+          if (c > 0 && chains[c - 1].sep === '&&' && !lastOk) continue;
+          const jobRaw = chains[c].part.trim();
+          if (!jobRaw) continue;
+
+          // Check trailing output redirection (> or >>) outside quotes
+          let redirMode = null, redirFile = null, pipelineStr = jobRaw;
+          const redirParts = splitOutsideQuotes(jobRaw, ['>>', '>']);
+          if (redirParts.length > 1) {
+            redirMode = redirParts[redirParts.length - 2].sep;
+            redirFile = redirParts[redirParts.length - 1].part.trim();
+            pipelineStr = redirParts.slice(0, -1).map(function (p, idx) {
+              return p.part + (idx < redirParts.length - 2 ? p.sep : '');
+            }).join('').trim();
+          }
+
+          const stages = splitOutsideQuotes(pipelineStr, ['|']).map(function (s) { return s.part.trim(); }).filter(Boolean);
+          let pipeText = '';
+          let finalRes = { ok: true, text: '' };
+          for (let s = 0; s < stages.length; s++) {
+            const tokens = tokenizeArgs(stages[s]);
+            if (!tokens.length) continue;
+            if (tokens[0].toLowerCase() === 'clear') {
+              scroll.innerHTML = '';
+              finalRes = { ok: true, text: '', cleared: true };
+              break;
+            }
+            if (tokens[0].toLowerCase() === 'neofetch') {
+              runNeofetchAnimation(false);
+              finalRes = { ok: true, text: '', streamed: true };
+              break;
+            }
+            const isLast = s === stages.length - 1 && !redirMode;
+            finalRes = await runSingleCommand(tokens, pipeText, isLast ? out : null, ac.signal);
+            pipeText = finalRes.text || '';
+            if (!finalRes.ok && stages.length === 1) break;
+          }
+          lastOk = finalRes.ok;
+
+          if (finalRes.cleared) {
+            if (activeTermAbort === ac) activeTermAbort = null;
+            return;
+          }
+          if (redirMode && redirFile) {
+            const targetArgs = tokenizeArgs(redirFile);
+            const targetPath = targetArgs[0];
+            if (targetPath) {
+              const abs = normalizePath(targetPath);
+              const existing = getVfsNode(abs);
+              const info = getVfsParent(abs);
+              if (existing && existing.type === 'dir') {
+                out.innerHTML += formatPreOutput('zsh: is a directory: ' + targetPath, 'text-rose-600 dark:text-arch-rose');
+                lastOk = false;
+              } else if (!isWritablePath(abs)) {
+                out.innerHTML += formatPreOutput(writeDeniedMsg('zsh', targetPath), 'text-rose-600 dark:text-arch-rose');
+                lastOk = false;
+              } else if (info) {
+                const prev = existing && redirMode === '>>' ? existing.content : '';
+                const nextContent = prev ? (prev.replace(/\n$/, '') + '\n' + (finalRes.text || '')) : (finalRes.text || '');
+                info.parent.children[info.name] = { type: 'file', content: nextContent, mtime: 'Dec 16 09:30' };
+              } else {
+                out.innerHTML += formatPreOutput('zsh: no such directory: ' + targetPath, 'text-rose-600 dark:text-arch-rose');
+                lastOk = false;
+              }
+            }
+          } else if (!finalRes.streamed && finalRes.text) {
+            if (finalRes.html) {
+              const wrap = document.createElement('div');
+              wrap.innerHTML = finalRes.html;
+              out.appendChild(wrap);
+            } else {
+              out.innerHTML += formatPreOutput(finalRes.text, finalRes.ok ? 'text-slate-700 dark:text-slate-300' : 'text-rose-600 dark:text-arch-rose');
+            }
+          }
+          scroll.scrollTop = scroll.scrollHeight;
+        }
+        if (activeTermAbort === ac) activeTermAbort = null;
+        playSound(lastOk ? 'cmdOk' : 'error');
       }
 
       /* =====================================================================
@@ -1406,20 +2340,72 @@
       function aboutLabel(t) {
         return '<p class="ab-rise font-mono text-[10px] uppercase tracking-wider text-arch-blue dark:text-arch-cyan font-semibold">' + t + '</p>';
       }
-      function aboutNetSvg() {
-        var L = [3, 4, 3, 1], X = [26, 110, 194, 278], nodes = [], s = '';
-        L.forEach(function (n, li) { var col = []; for (var i = 0; i < n; i++) col.push({ x: X[li], y: (120 / (n + 1)) * (i + 1) }); nodes.push(col); });
-        for (var i = 0; i < nodes.length - 1; i++) {
-          nodes[i].forEach(function (a, ai) { nodes[i + 1].forEach(function (b, bi) {
-            s += aboutP('M' + a.x + ' ' + a.y + 'L' + b.x + ' ' + b.y, (i * 4 + ai + bi) * 60, 'stroke="currentColor" stroke-opacity=".3" fill="none"');
-          }); });
+      var NN_LAYERS = [5, 4, 4, 3];
+      var NN_SAMPLES = [
+        [0.95, 0.72, 0.14, 0.85, 0.22],
+        [0.18, 0.92, 0.88, 0.20, 0.76],
+        [0.55, 0.12, 0.94, 0.78, 0.91],
+      ];
+
+      function nnWeight(l, i, j) {
+        return Math.sin((l + 1) * 3.1 + (i + 1) * 5.7 + (j + 1) * 8.3);
+      }
+
+      function computeNnPass(inputVec) {
+        var acts = [inputVec.slice()];
+        for (var l = 0; l < NN_LAYERS.length - 1; l++) {
+          var next = [];
+          for (var j = 0; j < NN_LAYERS[l + 1]; j++) {
+            var z = 0;
+            for (var i = 0; i < NN_LAYERS[l]; i++) z += acts[l][i] * nnWeight(l, i, j);
+            next.push(1 / (1 + Math.exp(-z * 1.45)));
+          }
+          acts.push(next);
         }
-        nodes.forEach(function (col, li) { col.forEach(function (p, pi) {
-          s += '<circle class="ab-node" cx="' + p.x + '" cy="' + p.y + '" r="5" style="animation-delay:' + ((li * 3 + pi) * 160) + 'ms"/>';
-        }); });
-        s += '<circle r="3" fill="#2DD4BF"><animateMotion dur="3.2s" repeatCount="indefinite" path="M26 30L110 48L194 60L278 60"/></circle>';
-        s += '<circle r="3" fill="#CBA6F7"><animateMotion dur="3.8s" repeatCount="indefinite" path="M26 90L110 72L194 30L278 60"/></circle>';
-        return '<svg viewBox="0 0 304 120" class="w-full max-w-sm text-arch-blue dark:text-arch-cyan" aria-hidden="true">' + s + '</svg>';
+        return acts;
+      }
+
+      function aboutNetSvg() {
+        var X = [46, 136, 226, 316], nodes = [], edges = '', circles = '', labels = '';
+        NN_LAYERS.forEach(function (n, li) {
+          var col = [];
+          for (var i = 0; i < n; i++) {
+            var y = n === 1 ? 82 : 26 + ((112 / (n - 1)) * i);
+            col.push({ x: X[li], y: y });
+          }
+          nodes.push(col);
+        });
+        for (var l = 0; l < nodes.length - 1; l++) {
+          nodes[l].forEach(function (a, ai) {
+            nodes[l + 1].forEach(function (b, bi) {
+              var w = nnWeight(l, ai, bi);
+              var clr = w >= 0 ? '#38BDF8' : '#F59E0B';
+              edges += '<line class="nn-edge" data-l="' + l + '" data-i="' + ai + '" data-j="' + bi + '" x1="' + a.x + '" y1="' + a.y + '" x2="' + b.x + '" y2="' + b.y + '" stroke="' + clr + '" stroke-opacity="0.14" stroke-width="' + (0.7 + Math.abs(w) * 1.1).toFixed(2) + '"/>';
+            });
+          });
+        }
+        nodes.forEach(function (col, li) {
+          col.forEach(function (p, pi) {
+            circles += '<circle class="nn-node" data-l="' + li + '" data-i="' + pi + '" cx="' + p.x + '" cy="' + p.y + '" r="7" fill="#0b1120" stroke="#94a3b8" stroke-width="1.3"/>';
+            if (li === nodes.length - 1) {
+              circles += '<text class="nn-val" data-out="' + pi + '" x="' + (p.x + 14) + '" y="' + (p.y + 3) + '" fill="#94a3b8" font-size="8" font-family="JetBrains Mono, monospace" opacity="0.5">0.00</text>';
+            }
+          });
+        });
+        ['input (x)', 'hidden 1', 'hidden 2', 'output (ŷ)'].forEach(function (txt, idx) {
+          labels += '<text x="' + X[idx] + '" y="160" text-anchor="middle" fill="#64748b" font-size="7.5" font-family="JetBrains Mono, monospace">' + txt + '</text>';
+        });
+        return (
+          '<div id="nnStageCard" title="Click to run next forward-pass sample" class="mx-auto max-w-md cursor-pointer rounded-2xl bg-[#060911] border border-slate-800/90 p-3.5 shadow-lg hover:border-arch-blue/60 transition-colors">' +
+            '<div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/80 font-mono text-[10px]">' +
+              '<span class="text-arch-cyan font-semibold">neural network · forward pass</span>' +
+              '<span id="nnEqLabel" class="text-slate-400">a⁽ˡ⁾ = σ(W·a⁽ˡ⁻¹⁾ + b)</span>' +
+            '</div>' +
+            '<svg viewBox="0 0 364 168" class="w-full mt-2 block" aria-label="Animated multi-layer neural network forward pass">' +
+              edges + circles + labels +
+            '</svg>' +
+          '</div>'
+        );
       }
       function aboutBgSvg() {
         var T = [['&lt;/&gt;', 8, 18, .22], ['{ }', 78, 30, .14], ['λ', 60, 72, .3], ['∇', 20, 64, .18], ['σ²', 86, 82, .26], ['0 1', 40, 40, .1], ['λ', 44, 92, .2]];
@@ -1439,18 +2425,54 @@
         return s;
       }
       function aboutPipelineHtml() {
-        var lab = function (x, txt, d) { return '<text x="' + x + '" y="86" text-anchor="middle" class="ab-rise" style="--d:' + d + 's" fill="currentColor" stroke="none" font-size="8" font-family="JetBrains Mono, monospace">' + txt + '</text>'; };
-        return '<div class="ab-ch space-y-2">' + aboutLabel('01 // How I work') +
-          '<svg viewBox="0 0 316 92" class="w-full text-slate-700 dark:text-slate-200" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-            aboutP('M10 22v28c0 8 40 8 40 0V22', 0) + aboutP('M10 22c0-8 40-8 40 0s-40 8-40 0', 150) + aboutP('M10 36c0 8 40 8 40 0', 300) +
-            aboutP('M62 38h46m-8-7 8 7-8 7', 500) +
-            aboutP('M122 14h56a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8h-56a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z', 700) +
-            aboutP('M130 26L152 38M130 50L152 38M152 38H172', 900) +
-            '<circle class="ab-node" cx="130" cy="26" r="3.5"/><circle class="ab-node" cx="130" cy="50" r="3.5"/><circle class="ab-node" cx="152" cy="38" r="3.5"/><circle class="ab-node" cx="172" cy="38" r="3.5"/>' +
-            aboutP('M194 38h46m-8-7 8 7-8 7', 1100) +
-            aboutP('M246 66h58', 1200) + aboutP('M254 62V46M268 62V34M282 62V50M296 62V24', 1300, 'stroke-width="3.4"') +
-            lab(30, 'data', .2) + lab(150, 'model', .5) + lab(276, 'insight', .8) +
-          '</svg></div>';
+        var box = function (x, strokeClr) {
+          return '<rect x="' + (x - 24) + '" y="22" width="48" height="46" rx="11" fill="currentColor" fill-opacity=".04" stroke="' + strokeClr + '" stroke-opacity=".45" stroke-width="1.3"/>';
+        };
+        var lab = function (x, title, sub, d) {
+          return '<text x="' + x + '" y="84" text-anchor="middle" class="ab-rise" style="--d:' + d + 's" fill="currentColor" stroke="none" font-size="8" font-weight="600" font-family="JetBrains Mono, monospace">' + title + '</text>' +
+                 '<text x="' + x + '" y="95" text-anchor="middle" class="ab-rise" style="--d:' + (d + .1) + 's" fill="currentColor" fill-opacity=".55" stroke="none" font-size="6.8" font-family="JetBrains Mono, monospace">' + sub + '</text>';
+        };
+        return '<div class="ab-ch space-y-2.5">' + aboutLabel('01 // How I work') +
+          '<div class="rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200 dark:border-arch-border p-3">' +
+            '<svg viewBox="0 0 360 104" class="w-full text-slate-700 dark:text-slate-200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<!-- Marching-ants data conduits & traveling packets -->' +
+              '<path d="M66 45h44M158 45h44M250 45h44" stroke="currentColor" stroke-opacity=".18" stroke-width="2"/>' +
+              '<path class="pipe-flow" d="M66 45h44M158 45h44M250 45h44" stroke="#38BDF8" stroke-width="1.8"/>' +
+              '<circle r="3" fill="#2DD4BF" stroke="none"><animateMotion dur="2.6s" repeatCount="indefinite" path="M66 45H294"/></circle>' +
+              '<circle r="2.6" fill="#CBA6F7" stroke="none"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M66 45H294"/></circle>' +
+
+              '<!-- Stage 1: Ingest -->' +
+              box(42, '#38BDF8') +
+              '<path d="M33 34h12l5 5v16H33z" stroke="#38BDF8" stroke-width="1.6"/>' +
+              '<path d="M45 34v5h5M37 44h9M37 49h6" stroke="#38BDF8" stroke-width="1.4"/>' +
+              '<circle class="ab-node" cx="55" cy="31" r="2.5" style="fill:#2DD4BF"/>' +
+
+              '<!-- Stage 2: Async Queue / FastAPI -->' +
+              box(134, '#1793D1') +
+              '<circle cx="134" cy="45" r="12" stroke="#1793D1" stroke-opacity=".28" stroke-width="1.8"/>' +
+              '<circle class="pipe-spin" cx="134" cy="45" r="12" stroke="#38BDF8" stroke-width="2" stroke-dasharray="18 58"/>' +
+              '<path d="M135 38l-5 8h5l-2 6 6-8h-5z" fill="#38BDF8" stroke="none"/>' +
+
+              '<!-- Stage 3: Dual Model Router -->' +
+              box(226, '#CBA6F7') +
+              '<path d="M214 45h6l3-6h6M223 45l3 6h6" stroke="#CBA6F7" stroke-width="1.5"/>' +
+              '<circle class="ab-node" cx="234" cy="39" r="3" style="fill:#38BDF8"/>' +
+              '<circle class="ab-node" cx="234" cy="51" r="3" style="fill:#CBA6F7;animation-delay:.9s"/>' +
+
+              '<!-- Stage 4: Ship & Eval -->' +
+              box(318, '#A6E3A1') +
+              '<path d="M306 55h24" stroke="#A6E3A1" stroke-opacity=".5" stroke-width="1.4"/>' +
+              '<rect class="pipe-bar" x="308.5" y="45" width="3" height="9" rx="1" fill="#A6E3A1" stroke="none"/>' +
+              '<rect class="pipe-bar" x="316.5" y="37" width="3" height="17" rx="1" fill="#2DD4BF" stroke="none" style="animation-delay:.4s"/>' +
+              '<rect class="pipe-bar" x="324.5" y="41" width="3" height="13" rx="1" fill="#38BDF8" stroke="none" style="animation-delay:.8s"/>' +
+
+              lab(42, 'ingest', 'S3 · stream', .1) +
+              lab(134, 'async', 'FastAPI', .25) +
+              lab(226, 'infer', 'Gemini·vLLM', .4) +
+              lab(318, 'ship', 'eval · audit', .55) +
+            '</svg>' +
+          '</div>' +
+        '</div>';
       }
       function aboutBuildHtml() {
         var card = function (clr, paths, title, desc, d) {
@@ -1466,19 +2488,69 @@
         '</div></div>';
       }
       function aboutRootsHtml() {
-        var route = 'M70 102C92 40 190 96 250 28', w = 'M-40 112q10-8 20 0' + ' t20 0'.repeat(22);
-        return '<div class="ab-ch space-y-2">' + aboutLabel('03 // Roots') +
-          '<svg viewBox="0 0 316 132" class="w-full text-slate-700 dark:text-slate-300" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">' +
-            '<circle class="ab-sun" cx="46" cy="84" r="11" stroke="none"/>' +
-            aboutP('M8 96H308', 0, 'stroke-opacity=".35"') +
-            '<g class="ab-wave" stroke="#1793D1" stroke-opacity=".55"><path d="' + w + '"/></g>' +
-            aboutP(route, 500, 'stroke="#2DD4BF" stroke-width="2.2"') +
-            '<circle class="ab-node" cx="70" cy="102" r="4.5"/><circle class="ab-node" cx="250" cy="28" r="4.5" style="fill:#2DD4BF"/>' +
-            '<circle r="3.2" fill="#CBA6F7" stroke="none"><animateMotion dur="3.6s" repeatCount="indefinite" path="' + route + '"/></circle>' +
-            '<text x="70" y="126" text-anchor="middle" fill="currentColor" stroke="none" font-size="8" font-family="JetBrains Mono, monospace">Kanniyakumari</text>' +
-            '<text x="250" y="16" text-anchor="middle" fill="currentColor" stroke="none" font-size="8" font-family="JetBrains Mono, monospace">Chennai</text>' +
-            '<text x="308" y="62" text-anchor="end" class="ab-rise" style="--d:.9s" fill="currentColor" stroke="none" opacity=".4" font-size="22" font-family="Noto Sans Tamil, sans-serif">தமிழ்</text>' +
-          '</svg><p class="ab-rise text-xs text-slate-600 dark:text-slate-400" style="--d:.3s">Roots in Kanniyakumari, building in Chennai.</p></div>';
+        var route = 'M94 162C108 138 122 118 134 106S160 88 172 78 206 54 228 38';
+        return '<div class="ab-ch space-y-2.5">' + aboutLabel('03 // Roots') +
+          '<div class="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-arch-border shadow-sm">' +
+            '<!-- Top-left Apple/Google Maps Route Pill -->' +
+            '<div class="pointer-events-none absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-2 rounded-xl bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/80 dark:border-white/10 px-2.5 py-1.5 shadow-sm">' +
+              '<span class="inline-flex h-5 w-5 items-center justify-center rounded-lg bg-[#1A73E8] text-white">' +
+                '<svg class="h-3 w-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.71 11.29l-9-9a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42l9 9a1 1 0 0 0 1.42 0l9-9a1 1 0 0 0 0-1.42zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>' +
+              '</span>' +
+              '<div class="leading-tight">' +
+                '<p class="text-[11px] font-semibold text-slate-900 dark:text-white">Kanniyakumari → Chennai</p>' +
+                '<p class="font-mono text-[9px] text-slate-500 dark:text-slate-400">~705 km · NH44 Corridor</p>' +
+              '</div>' +
+            '</div>' +
+
+            '<!-- Bottom-right Maps Scale & Controls -->' +
+            '<div class="pointer-events-none absolute bottom-2.5 right-2.5 z-10 flex items-end gap-2">' +
+              '<div class="flex flex-col items-end gap-0.5 mb-0.5">' +
+                '<span class="font-mono text-[9px] text-slate-600/80 dark:text-slate-300/75">100 km</span>' +
+                '<span class="block h-1 w-10 border-b-2 border-x-2 border-slate-600/70 dark:border-slate-300/60"></span>' +
+              '</div>' +
+              '<div class="flex flex-col rounded-lg bg-white/90 dark:bg-slate-900/85 backdrop-blur-md border border-slate-200/80 dark:border-white/10 shadow-sm overflow-hidden font-mono text-[11px] font-bold text-slate-700 dark:text-slate-200">' +
+                '<span class="px-1.5 py-0.5 leading-none border-b border-slate-200/80 dark:border-white/10">+</span>' +
+                '<span class="px-1.5 py-0.5 leading-none">−</span>' +
+              '</div>' +
+            '</div>' +
+
+            '<svg viewBox="0 0 360 190" class="w-full block" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+              '<rect width="360" height="190" class="map-ocean"/>' +
+              '<path d="M0 48H360M0 96H360M0 144H360M90 0V190M180 0V190M270 0V190" stroke="currentColor" stroke-opacity=".06" stroke-width=".7"/>' +
+              '<!-- Southern India / Tamil Nadu Landmass & Sri Lanka -->' +
+              '<path class="map-land" d="M0 0h254l-10 20-16 18-10 20-8 20-6 24-22 12-22 10-22 16-22 10-22 12-14-12-14-24-14-32-18-42L16 20 0 10Z"/>' +
+              '<path class="map-land" d="M216 138l22-4 16 16 4 26-14 14h-32l-6-22 2-20Z"/>' +
+              '<!-- Parks / Western Ghats -->' +
+              '<path class="map-park" d="M48 64q20 24 28 56-14 4-24-26-12-26-4-30Z"/>' +
+              '<ellipse class="map-park" cx="96" cy="58" rx="15" ry="8"/>' +
+              '<!-- Roads & Highways -->' +
+              '<path class="map-road" d="M96 68q20 18 38 38M228 38l-10 20-8 20-6 24M94 162q18-30 40-56t40-28 54-40"/>' +
+              '<path class="map-hwy" d="M96 68q20 18 38 38M94 162q18-30 40-56t40-28 54-40"/>' +
+              '<!-- Ocean Label -->' +
+              '<text x="292" y="102" text-anchor="middle" fill="#1793D1" fill-opacity=".35" font-size="9" font-style="italic" font-family="Geist, sans-serif">Bay of Bengal</text>' +
+              '<text x="336" y="74" text-anchor="end" class="ab-rise" style="--d:.8s" fill="#1793D1" fill-opacity=".22" font-size="18" font-family="Noto Sans Tamil, sans-serif">தமிழ்</text>' +
+              '<!-- Reference Cities -->' +
+              '<circle cx="96" cy="68" r="2.2" class="map-city"/><text x="90" y="65" text-anchor="end" class="map-city-lbl" font-size="7.5" font-family="Geist, sans-serif">Coimbatore</text>' +
+              '<circle cx="134" cy="106" r="2.2" class="map-city"/><text x="127" y="109" text-anchor="end" class="map-city-lbl" font-size="7.5" font-family="Geist, sans-serif">Madurai</text>' +
+              '<circle cx="172" cy="78" r="2.2" class="map-city"/><text x="179" y="81" text-anchor="start" class="map-city-lbl" font-size="7.5" font-family="Geist, sans-serif">Trichy</text>' +
+              '<!-- Google / Apple Maps Active Blue Route -->' +
+              aboutP(route, 350, 'stroke="#1A73E8" stroke-opacity=".25" stroke-width="7.5"') +
+              aboutP(route, 450, 'stroke="#1A73E8" stroke-width="3.6"') +
+              '<circle r="3.4" fill="#ffffff" stroke="#1A73E8" stroke-width="2"><animateMotion dur="4.2s" repeatCount="indefinite" path="' + route + '"/></circle>' +
+              '<!-- Origin: Kanniyakumari -->' +
+              '<circle cx="94" cy="162" r="5.5" fill="#ffffff" stroke="#10B981" stroke-width="2.2"/>' +
+              '<circle cx="94" cy="162" r="2.2" fill="#10B981"/>' +
+              '<rect x="103" y="153" width="66" height="15" rx="7.5" fill="#0f172a" fill-opacity=".82"/>' +
+              '<text x="136" y="163" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="600" font-family="Geist, sans-serif">Kanniyakumari</text>' +
+              '<!-- Destination Pin: Chennai -->' +
+              '<path d="M228 38c0 0-7.5-8.4-7.5-13.6a7.5 7.5 0 1 1 15 0C235.5 29.6 228 38 228 38Z" fill="#EA4335" stroke="#ffffff" stroke-width="1.3"/>' +
+              '<circle cx="228" cy="24.4" r="2.6" fill="#ffffff"/>' +
+              '<rect x="239" y="21" width="46" height="15" rx="7.5" fill="#0f172a" fill-opacity=".86"/>' +
+              '<text x="262" y="31" text-anchor="middle" fill="#ffffff" font-size="7.5" font-weight="600" font-family="Geist, sans-serif">Chennai</text>' +
+            '</svg>' +
+          '</div>' +
+          '<p class="ab-rise text-xs text-slate-600 dark:text-slate-400" style="--d:.3s">Roots in Kanniyakumari, building in Chennai.</p>' +
+        '</div>';
       }
 
       /* Dual-mode About Music Engine:
@@ -1709,6 +2781,88 @@
         });
       }
 
+      function initAboutNet(sc, reducedMotion) {
+        var card = sc.querySelector('#nnStageCard');
+        if (!card) return;
+        var nodeEls = card.querySelectorAll('.nn-node');
+        var edgeEls = card.querySelectorAll('.nn-edge');
+        var outEls = card.querySelectorAll('.nn-val');
+        var eqLabel = card.querySelector('#nnEqLabel');
+        var sampleIdx = 0;
+        var phase = 0;
+        var acts = computeNnPass(NN_SAMPLES[0]);
+
+        function renderStep(step) {
+          var lastLayer = NN_LAYERS.length - 1;
+          var outVec = acts[lastLayer];
+          var maxOut = Math.max.apply(null, outVec);
+          var winIdx = outVec.indexOf(maxOut);
+
+          nodeEls.forEach(function (el) {
+            var l = parseInt(el.getAttribute('data-l'), 10);
+            var i = parseInt(el.getAttribute('data-i'), 10);
+            var active = l <= step;
+            var a = active ? acts[l][i] : 0.04;
+            var alpha = (0.06 + a * 0.88).toFixed(2);
+            var isWinner = l === lastLayer && active && i === winIdx;
+            el.setAttribute('fill', isWinner ? 'rgba(45, 212, 191, ' + alpha + ')' : 'rgba(224, 242, 254, ' + alpha + ')');
+            el.setAttribute('stroke', isWinner ? '#2DD4BF' : active ? '#38BDF8' : '#475569');
+            el.setAttribute('stroke-width', isWinner ? '2.2' : active ? '1.6' : '1.2');
+            el.style.filter = isWinner ? 'drop-shadow(0 0 7px rgba(45,212,191,.85))' : (active && a > 0.65 ? 'drop-shadow(0 0 5px rgba(56,189,248,.6))' : 'none');
+          });
+
+          edgeEls.forEach(function (el) {
+            var l = parseInt(el.getAttribute('data-l'), 10);
+            var i = parseInt(el.getAttribute('data-i'), 10);
+            var j = parseInt(el.getAttribute('data-j'), 10);
+            var w = nnWeight(l, i, j);
+            var lit = l < step;
+            var pulsing = l === step - 1;
+            var signal = lit ? Math.abs(w) * acts[l][i] : 0;
+            el.setAttribute('stroke-opacity', pulsing ? (0.28 + signal * 0.68).toFixed(2) : lit ? (0.14 + signal * 0.35).toFixed(2) : '0.09');
+            el.setAttribute('stroke-width', (pulsing ? 1.1 + signal * 1.9 : 0.65 + Math.abs(w) * 0.9).toFixed(2));
+          });
+
+          outEls.forEach(function (el) {
+            var idx = parseInt(el.getAttribute('data-out'), 10);
+            var shown = step >= lastLayer;
+            el.textContent = shown ? outVec[idx].toFixed(2) : '0.00';
+            el.setAttribute('fill', shown && idx === winIdx ? '#2DD4BF' : '#94a3b8');
+            el.setAttribute('opacity', shown ? (idx === winIdx ? '1' : '0.65') : '0.35');
+          });
+
+          if (eqLabel) {
+            var msgs = ['x → input layer', 'z⁽¹⁾ = W⁽¹⁾x + b', 'z⁽²⁾ = W⁽²⁾a⁽¹⁾ + b', 'ŷ = σ(W⁽³⁾a⁽²⁾ + b)'];
+            eqLabel.textContent = msgs[Math.min(step, 3)];
+          }
+        }
+
+        if (reducedMotion) {
+          renderStep(3);
+          return;
+        }
+
+        renderStep(0);
+        card.addEventListener('click', function () {
+          sampleIdx = (sampleIdx + 1) % NN_SAMPLES.length;
+          acts = computeNnPass(NN_SAMPLES[sampleIdx]);
+          phase = 0;
+          renderStep(phase);
+        });
+
+        setInterval(function () {
+          var w = wm && wm.windows && wm.windows.about;
+          if (!w || !w.isOpen || w.isMin || document.hidden) return;
+          phase++;
+          if (phase > 5) {
+            sampleIdx = (sampleIdx + 1) % NN_SAMPLES.length;
+            acts = computeNnPass(NN_SAMPLES[sampleIdx]);
+            phase = 0;
+          }
+          renderStep(Math.min(phase, 3));
+        }, 720);
+      }
+
       function initAboutScroll() {
         var sc = document.getElementById('aboutScroll');
         if (!sc) return;
@@ -1734,7 +2888,8 @@
         }
         musicUi();
 
-        if (RM) { chs.forEach(function (c) { c.classList.add('ab-in'); }); return; }
+        if (RM) { chs.forEach(function (c) { c.classList.add('ab-in'); }); initAboutNet(sc, true); return; }
+        initAboutNet(sc, false);
         var io = new IntersectionObserver(function (es) {
           es.forEach(function (e) { e.target.classList.toggle('ab-in', e.isIntersecting); });
         }, { root: sc, threshold: 0.2 });
@@ -2125,7 +3280,15 @@
       function bindTerminalEvents() {
         const form = document.getElementById('termForm');
         const input = document.getElementById('termInput');
+        const output = document.getElementById('termOutput');
         if (!form || !input) return;
+
+        if (output) {
+          output.addEventListener('click', function () {
+            const sel = window.getSelection ? window.getSelection().toString() : '';
+            if (!sel) input.focus();
+          });
+        }
 
         form.addEventListener('submit', function (e) {
           e.preventDefault();
@@ -2135,7 +3298,49 @@
         });
 
         input.addEventListener('keydown', function (e) {
-          if (e.key === 'ArrowUp') {
+          if (e.ctrlKey && e.key.toLowerCase() === 'c') {
+            e.preventDefault();
+            if (activeTermAbort) {
+              activeTermAbort.abort();
+              activeTermAbort = null;
+            } else {
+              input.value = '';
+            }
+          } else if (e.ctrlKey && e.key.toLowerCase() === 'l') {
+            e.preventDefault();
+            executeCommand('clear');
+          } else if (e.key === 'Tab') {
+            e.preventDefault();
+            const val = input.value;
+            const parts = val.split(/\s+/);
+            if (parts.length <= 1) {
+              const prefix = parts[0] || '';
+              const hits = SHELL_COMMANDS.filter(function (c) { return c.indexOf(prefix) === 0; });
+              if (hits.length === 1) input.value = hits[0] + ' ';
+            } else {
+              if (parts[0] === 'open') {
+                const apps = ['about', 'projects', 'skills', 'resume', 'contact'].filter(function (a) { return a.indexOf(parts[1] || '') === 0; });
+                if (apps.length === 1) {
+                  parts[1] = apps[0];
+                  input.value = parts.join(' ');
+                }
+              } else {
+                const last = parts[parts.length - 1];
+                const slashIdx = last.lastIndexOf('/');
+                const dirPart = slashIdx >= 0 ? last.slice(0, slashIdx + 1) : '';
+                const basePart = slashIdx >= 0 ? last.slice(slashIdx + 1) : last;
+                const dirNode = getVfsNode(normalizePath(dirPart || '.'));
+                if (dirNode && dirNode.type === 'dir') {
+                  const entries = Object.keys(dirNode.children).filter(function (k) { return k.indexOf(basePart) === 0; });
+                  if (entries.length === 1) {
+                    const suffix = dirNode.children[entries[0]].type === 'dir' ? '/' : ' ';
+                    parts[parts.length - 1] = dirPart + entries[0] + suffix;
+                    input.value = parts.join(' ');
+                  }
+                }
+              }
+            }
+          } else if (e.key === 'ArrowUp') {
             if (historyIdx + 1 < cmdHistory.length) {
               historyIdx++;
               input.value = cmdHistory[historyIdx];
@@ -2235,11 +3440,11 @@
           });
         });
         items.push(
-          { label: 'Replay Animated Neofetch', sub: 'Run neofetch inside kitty terminal', tag: 'cmd', run: function () { openWindow('terminal'); runNeofetchAnimation(true); } },
+          { label: 'Replay Animated Neofetch', sub: 'Run neofetch inside kitty terminal', tag: 'cmd', run: function () { const wasInit = wm.windows.terminal && wm.windows.terminal.initialized; openWindow('terminal'); if (wasInit) runNeofetchAnimation(true); } },
           { label: 'Tile Open Windows', sub: 'Hyprland grid layout', tag: 'wm', run: tileWindows },
           { label: 'Float / Cascade Windows', sub: 'Restore floating layout', tag: 'wm', run: floatWindows },
           { label: 'Toggle UI Sound Effects', sub: 'PipeWire mute / unmute', tag: 'audio', run: function () { setSoundEnabled(!soundEngine.enabled, true); } },
-          { label: 'Toggle Dark / Light Theme', sub: 'Switch Arch theme mode', tag: 'theme', run: toggleTheme },
+          { label: 'Toggle Dark / Light Theme', sub: 'Switch theme mode', tag: 'theme', run: toggleTheme },
           { label: 'Clear Workspace', sub: 'Close all open windows', tag: 'wm', run: closeAllWindows }
         );
         return items;
@@ -2300,7 +3505,7 @@
         const nextDark = !document.documentElement.classList.contains('dark');
         applyTheme(nextDark);
         playSound('focus');
-        showToast('Theme', nextDark ? 'Switched to Arch Dark' : 'Switched to Arch Light');
+        showToast('Theme', nextDark ? 'Switched to Dark Mode' : 'Switched to Light Mode');
       }
 
       function updateClock() {
@@ -2339,17 +3544,13 @@
           openProjectInspector(projCard.dataset.inspectProj);
           return;
         }
-        const placeholderBtn = e.target.closest('[data-placeholder-link]');
-        if (placeholderBtn) {
-          playSound('focus');
-          showToast(placeholderBtn.dataset.placeholderLink, 'Share your profile URL and I will link it here.');
-        }
       });
 
       document.getElementById('rofiTrigger').addEventListener('click', openRofi);
       document.getElementById('replayFetchBtn').addEventListener('click', function () {
+        const wasInit = wm.windows.terminal && wm.windows.terminal.initialized;
         openWindow('terminal');
-        runNeofetchAnimation(true);
+        if (wasInit) runNeofetchAnimation(true);
       });
       document.getElementById('tileBtn').addEventListener('click', tileWindows);
       document.getElementById('floatBtn').addEventListener('click', floatWindows);
@@ -2380,6 +3581,15 @@
         syncWindowChrome();
       });
 
+      // Apply generated random host tag across static UI chrome
+      document.title = 'theeraj@' + HOST_TAG + ' — AI & Data Science Portfolio';
+      const rofiHostEl = document.getElementById('rofiHostLabel');
+      const waybarHostEl = document.getElementById('waybarHost');
+      const watermarkHostEl = document.getElementById('watermarkHost');
+      if (rofiHostEl) rofiHostEl.textContent = HOST_TAG;
+      if (waybarHostEl) waybarHostEl.textContent = 'theeraj@' + HOST_TAG;
+      if (watermarkHostEl) watermarkHostEl.textContent = 'theeraj@' + HOST_TAG;
+
       // Initialize all windows
       APP_DEFS.forEach(createWindowInstance);
 
@@ -2391,11 +3601,10 @@
         applyTheme(true);
       }
 
-      // Boot desktop with a single clean centered kitty terminal
+      // Boot clean desktop stage (user picks an app from dock or Ctrl+K)
       updateSoundToggleUI();
       updateClock();
       setInterval(updateClock, 30000);
-      openWindow('terminal', { silent: true });
       syncWindowChrome();
     })();
   </script>
