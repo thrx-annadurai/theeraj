@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Under Construction // Arch</title>
+    <title>Portfolio | Theeraj</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 286 286'%3E%3Cpath d='M140.5 -0.4 Q186.6 110 247.5 217.4 Q226.6 210.7 207.9 204 Q233.8 217 257.3 238 Q272.8 260.6 280.2 282 Q226.6 248.6 171 234.5 C179.3 194 160.3 163 137.5 164.6 C123.7 166.4 103.7 190.6 110.4 233.7 Q56.6 249 -0.4 281.6 Q54.4 184.6 102.5 89.4 Q117.2 102 140.5 111.5 Q122.8 97 105.9 81.8 Q125.4 38.6 140.5 -0.4 Z' fill='%231793D1'/%3E%3C/svg%3E">
     <style>
         /* Arch Linux Terminal Theme */
         * {
@@ -34,12 +35,12 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
-        .ascii-logo {
-            color: #1793d1;
-            font-size: 0.78rem;
-            line-height: 1.15;
-            margin-bottom: 24px;
-            text-align: center;
+        .arch-logo {
+            display: block;
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 24px;
+            filter: drop-shadow(0 6px 18px rgba(23, 147, 209, 0.25));
             user-select: none;
         }
 
@@ -53,12 +54,14 @@
             margin-bottom: 12px;
             color: #ffffff;
             font-weight: 600;
+            text-align: center;
         }
 
         p {
             font-size: 0.95rem;
             color: #9aa0a6;
             line-height: 1.6;
+            text-align: center;
         }
 
         .status {
@@ -67,6 +70,7 @@
             border-top: 1px dashed #2b303b;
             font-size: 0.85rem;
             color: #6c7380;
+            text-align: left;
         }
 
         .cursor {
@@ -86,31 +90,12 @@
 </head>
 <body>
     <main class="container">
-        <pre class="ascii-logo">
-                   -`
-                  .o+`
-                 `ooo/
-                `+oooo:
-               `+oooooo:
-               -+oooooo+:
-             `/:-:++oooo+:
-            `/++++/+++++++:
-           `/++++++++++++++:
-          `/+++ooooooooooooo/`
-         ./ooosssso++osssssso+`
-        .oossssso-````/ossssss+`
-       -osssssso.      :ssssssso.
-      :osssssss/        osssso+++.
-     /ossssssss/        +ssssooo/-
-   `/ossssso+/:-        -:/+osssso+-
-  `+sso+:-`                 `.-/+oso:
- `++:.                           `-/+/
- .`                                 `/
-        </pre>
+        <svg class="arch-logo" viewBox="-2 -2 286 286" fill="none" role="img" aria-label="Arch Linux logo">
+            <path d="M140.5 -0.4 Q186.6 110 247.5 217.4 Q226.6 210.7 207.9 204 Q233.8 217 257.3 238 Q272.8 260.6 280.2 282 Q226.6 248.6 171 234.5 C179.3 194 160.3 163 137.5 164.6 C123.7 166.4 103.7 190.6 110.4 233.7 Q56.6 249 -0.4 281.6 Q54.4 184.6 102.5 89.4 Q117.2 102 140.5 111.5 Q122.8 97 105.9 81.8 Q125.4 38.6 140.5 -0.4 Z" fill="#1793D1"/>
+        </svg>
 
-        <h1><span class="prompt">[root@arch ~]$</span> under_construction</h1>
-        <p>This website is currently being compiled. Please check back soon!</p>
-        <p class="status">:: Synchronizing website databases...<span class="cursor"></span></p>
+        <h1>under_construction</h1>
+        <p>Please check back soon!</p>
     </main>
 </body>
 </html>
